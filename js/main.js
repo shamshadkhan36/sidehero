@@ -1,4 +1,4 @@
-// Failsafe state
+// Failsafe preloader state
 let isPreloaderDismissed = false;
 
 function dismissPreloader() {
@@ -9,7 +9,7 @@ function dismissPreloader() {
     preloader.classList.add('fade-out');
     setTimeout(() => {
       preloader.style.display = 'none';
-    }, 700);
+    }, 750);
   }
   document.body.classList.remove('no-scroll');
 }
@@ -17,20 +17,21 @@ function dismissPreloader() {
 function initPreloader() {
   const preloader = document.getElementById('preloader');
   const counterEl = document.getElementById('preloader-counter-val');
+  const fillEl = document.getElementById('preloader-progress-fill');
+
   if (!preloader) {
     document.body.classList.remove('no-scroll');
     return;
   }
 
-  // Click or keydown dismiss immediately
   preloader.addEventListener('click', dismissPreloader);
   window.addEventListener('keydown', dismissPreloader, { once: true });
 
-  // Unconditional failsafe timer: max 1.5s then ALWAYS dismiss
   const safetyTimer = setTimeout(() => {
     if (counterEl) counterEl.textContent = '100';
+    if (fillEl) fillEl.style.width = '100%';
     dismissPreloader();
-  }, 1500);
+  }, 1450);
 
   if (!counterEl) {
     dismissPreloader();
@@ -38,23 +39,22 @@ function initPreloader() {
   }
 
   let start = null;
-  const duration = 1200; // ms
+  const duration = 950;
 
   function step(timestamp) {
     if (isPreloaderDismissed) return;
     if (!start) start = timestamp;
     const progress = Math.min((timestamp - start) / duration, 1);
-    
-    // Smooth ease-out curve
     const easeOutVal = 1 - Math.pow(1 - progress, 3);
     const count = Math.round(easeOutVal * 100);
     counterEl.textContent = count;
+    if (fillEl) fillEl.style.width = `${count}%`;
 
     if (progress < 1) {
       requestAnimationFrame(step);
     } else {
       clearTimeout(safetyTimer);
-      setTimeout(dismissPreloader, 150);
+      setTimeout(dismissPreloader, 100);
     }
   }
 
@@ -62,29 +62,19 @@ function initPreloader() {
 }
 
 function initApp() {
-  // 1. Interactive Preloader
   initPreloader();
-
-  // 2. Real-Time IST World Clock
   initLiveClock();
-
-  // 3. Mobile Drawer Navigation
+  initHeaderAndScrollProgress();
   initMobileNav();
-
-  // 4. Projects Category Filter
+  initScrollReveal();
+  initSpotlightHover();
   initProjectFilters();
-
-  // 5. Interactive Project & Bio Modals
   initModals();
-
-  // 6. Contact Form Handling
+  initCopyChips();
   initContactForm();
-
-  // 7. Active Nav Link on Scroll
   initScrollSpy();
 }
 
-// Immediate execution or on DOMContentLoaded
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initApp);
 } else {
@@ -92,7 +82,23 @@ if (document.readyState === 'loading') {
 }
 
 /* ==========================================================================
-   2. Real-Time Studio Clock (IST Mumbai)
+   Toast Utility
+   ========================================================================== */
+let toastTimer = null;
+
+function showToast(message) {
+  const toast = document.getElementById('studio-toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3200);
+}
+
+/* ==========================================================================
+   Real-Time Studio Clock (IST Mumbai)
    ========================================================================== */
 function initLiveClock() {
   const clockEl = document.getElementById('live-clock');
@@ -100,7 +106,6 @@ function initLiveClock() {
 
   function tick() {
     const now = new Date();
-    // Format to Asia/Kolkata (Mumbai) time
     const options = {
       timeZone: 'Asia/Kolkata',
       hour: '2-digit',
@@ -117,7 +122,30 @@ function initLiveClock() {
 }
 
 /* ==========================================================================
-   3. Mobile Navigation Drawer
+   Header Scrolled State & Top Scroll Progress Bar
+   ========================================================================== */
+function initHeaderAndScrollProgress() {
+  const header = document.getElementById('site-header');
+  const progressBar = document.getElementById('scroll-progress');
+
+  function updateScrollUI() {
+    const scrollY = window.scrollY || window.pageYOffset;
+    if (header) {
+      header.classList.toggle('scrolled', scrollY > 36);
+    }
+    if (progressBar) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min((scrollY / docHeight) * 100, 100) : 0;
+      progressBar.style.width = `${pct}%`;
+    }
+  }
+
+  updateScrollUI();
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+}
+
+/* ==========================================================================
+   Mobile Navigation Drawer
    ========================================================================== */
 function initMobileNav() {
   const toggleBtn = document.getElementById('mobile-toggle');
@@ -129,24 +157,89 @@ function initMobileNav() {
 
   function openDrawer() {
     drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
   }
 
   function closeDrawer() {
     drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('no-scroll');
   }
 
   toggleBtn.addEventListener('click', openDrawer);
   if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  mobileLinks.forEach((link) => link.addEventListener('click', closeDrawer));
 
-  mobileLinks.forEach(link => {
-    link.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      closeDrawer();
+    }
   });
 }
 
 /* ==========================================================================
-   4. Projects Category Filter Tabs
+   Scroll-Triggered Reveal Animations
+   ========================================================================== */
+function initScrollReveal() {
+  const targets = Array.from(document.querySelectorAll('.reveal-on-scroll'));
+  if (!targets.length) return;
+
+  function revealVisible() {
+    const cutoff = window.innerHeight + 120;
+    targets.forEach((el) => {
+      if (!el.classList.contains('is-visible')) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < cutoff) {
+          el.classList.add('is-visible');
+        }
+      }
+    });
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.01, rootMargin: '120px 0px 120px 0px' }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+  window.addEventListener('scroll', revealVisible, { passive: true });
+  window.addEventListener('hashchange', () => setTimeout(revealVisible, 60));
+  revealVisible();
+}
+
+/* ==========================================================================
+   Mouse-Tracking Card Spotlight Glow
+   ========================================================================== */
+function initSpotlightHover() {
+  const cards = document.querySelectorAll('.spotlight-hover');
+  if (!cards.length) return;
+
+  cards.forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mx', `${x}px`);
+      card.style.setProperty('--my', `${y}px`);
+    });
+  });
+}
+
+/* ==========================================================================
+   Projects Category Filter Tabs
    ========================================================================== */
 function initProjectFilters() {
   const filterBtns = document.querySelectorAll('.filter-btn');
@@ -154,19 +247,18 @@ function initProjectFilters() {
 
   if (!filterBtns.length || !projectCards.length) return;
 
-  filterBtns.forEach(btn => {
+  filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      // Set active button
-      filterBtns.forEach(b => b.classList.remove('active'));
+      filterBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
 
       const filterVal = btn.getAttribute('data-filter');
 
-      projectCards.forEach(card => {
+      projectCards.forEach((card) => {
         const category = card.getAttribute('data-category');
         if (filterVal === 'all' || category === filterVal) {
           card.style.display = 'flex';
-          card.style.animation = 'fadeIn 0.4s ease forwards';
+          card.style.animation = 'cardFadeIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards';
         } else {
           card.style.display = 'none';
         }
@@ -176,10 +268,10 @@ function initProjectFilters() {
 }
 
 /* ==========================================================================
-   5. Interactive Project & Bio Modals
+   Interactive Project & Bio Modals
    ========================================================================== */
 const projectData = {
-  'nolandsman': {
+  nolandsman: {
     title: "No Land's Man",
     category: "International Feature Film",
     poster: "images/nolandsman_poster.jpg",
@@ -194,7 +286,7 @@ const projectData = {
       "Format": "Feature Film (Cinema 4K)"
     }
   },
-  'section108': {
+  section108: {
     title: "Section 108",
     category: "Thriller / Feature Film",
     poster: "images/section108_thumb.jpg",
@@ -208,7 +300,7 @@ const projectData = {
       "Status": "Theatrical Release"
     }
   },
-  'arthi': {
+  arthi: {
     title: "Arthi",
     category: "Acclaimed Debut Feature",
     poster: "images/arthi_poster.jpg",
@@ -222,7 +314,7 @@ const projectData = {
       "Genre": "Human Drama"
     }
   },
-  'adhurakhvaab': {
+  adhurakhvaab: {
     title: "Adhura Khvaab",
     category: "Feature Film",
     poster: "images/adhura_poster.jpg",
@@ -236,7 +328,7 @@ const projectData = {
       "Genre": "Drama / Romance"
     }
   },
-  'costao': {
+  costao: {
     title: "COSTAO",
     category: "Crime Drama / Feature Film",
     poster: "images/costao.jpg",
@@ -246,10 +338,10 @@ const projectData = {
       "Directors": "Sejal Shah & Bhavesh Mandalia",
       "Producers": "Bhanushali Studios, Side Hero Entertainment, Bombay Fables",
       "Starring": "Nawazuddin Siddiqui & Priya Bapat",
-      "Status": "Coming Soon"
+      "Platform": "ZEE5 Original Film"
     }
   },
-  'mainactor': {
+  mainactor: {
     title: "Main Actor Nahi Hu",
     category: "Meta-Cinema / Drama",
     poster: "images/main_actor.jpg",
@@ -262,7 +354,7 @@ const projectData = {
       "Genre": "Independent Feature"
     }
   },
-  'sonekichhadi': {
+  sonekichhadi: {
     title: "Sone Ki Chhadi (The Gold Stick)",
     category: "Social Impact Documentary",
     poster: "images/sone_ki_chhadi.jpg",
@@ -275,7 +367,7 @@ const projectData = {
       "Focus Area": "Sugarcane Farmers Advocacy, Agrarian Economics"
     }
   },
-  'ishqbayan': {
+  ishqbayan: {
     title: "Ishq Bayan Nahi Hota",
     category: "Original Music Video",
     poster: "images/ishq_bayan.png",
@@ -287,7 +379,7 @@ const projectData = {
       "Distribution": "Global Digital Streaming"
     }
   },
-  'yanta': {
+  yanta: {
     title: "Yanta",
     category: "Music Single",
     poster: "images/yanta.jpg",
@@ -297,23 +389,87 @@ const projectData = {
       "Producer": "Side Hero Entertainment",
       "Genre": "Contemporary / Electronic Indie"
     }
+  },
+  satbet: {
+    title: "SATBET.COM Commercial",
+    category: "Celebrity Digital Campaign",
+    poster: "images/ad_satbet.jpg",
+    logline: "High-impact digital commercial campaign starring Nawazuddin Siddiqui, engineered for nationwide brand recall.",
+    synopsis: "Produced and executed by Side Hero Entertainment, the SATBET.COM campaign pairs sharp comedic timing and cinematic lighting with Nawazuddin Siddiqui's unmistakable screen presence across broadcast and digital channels.",
+    meta: {
+      "Client": "Satbet.com",
+      "Talent": "Nawazuddin Siddiqui",
+      "Production": "Side Hero Entertainment Pvt. Ltd.",
+      "Format": "Digital & Broadcast Commercial"
+    }
+  },
+  hdfc1: {
+    title: "HDFC ERGO Campaign 01",
+    category: "BFSI Commercial Film",
+    poster: "images/ad_hdfc1.jpg",
+    logline: "Trust-driven television and digital storytelling crafted for one of India's leading general insurance brands.",
+    synopsis: "Executed for HDFC ERGO General Insurance, this commercial series translates everyday family security and financial peace of mind into warm, relatable visual narratives.",
+    meta: {
+      "Client": "HDFC ERGO General Insurance",
+      "Sector": "BFSI / Insurance",
+      "Production": "Side Hero Entertainment Pvt. Ltd.",
+      "Format": "TV & Digital Campaign"
+    }
+  },
+  hdfc2: {
+    title: "HDFC ERGO Campaign 02",
+    category: "BFSI Commercial Film",
+    poster: "images/ad_hdfc2.jpg",
+    logline: "Continuation of the multi-film brand awareness series highlighting seamless claims and customer protection.",
+    synopsis: "Second flagship film in the HDFC ERGO commercial campaign suite, featuring crisp production design, high-speed camera work, and concise narrative delivery.",
+    meta: {
+      "Client": "HDFC ERGO General Insurance",
+      "Sector": "BFSI / Insurance",
+      "Production": "Side Hero Entertainment Pvt. Ltd.",
+      "Format": "Television Commercial"
+    }
+  },
+  lotus365: {
+    title: "Lotus365 Campaign",
+    category: "Digital Brand Commercial",
+    poster: "images/ad_lotus365.jpg",
+    logline: "Fast-paced commercial production delivering kinetic energy and slick editorial polish for digital audiences.",
+    synopsis: "A high-energy commercial film produced by Side Hero Entertainment featuring tight choreography, bold color grading, and crisp sound design tailored for high-retention digital campaigns.",
+    meta: {
+      "Client": "Lotus365",
+      "Production": "Side Hero Entertainment Pvt. Ltd.",
+      "Format": "Digital Ad Film"
+    }
+  },
+  vodafone: {
+    title: "Vodafone Telecom Campaign",
+    category: "National TV Commercial",
+    poster: "images/ad_vodafone.jpg",
+    logline: "Prime-time national telecom commercial celebrating seamless connectivity across India.",
+    synopsis: "Produced with end-to-end line production and studio execution by Side Hero Entertainment, the Vodafone commercial brings human warmth and visual clarity to nationwide telecom storytelling.",
+    meta: {
+      "Client": "Vodafone Telecom",
+      "Sector": "Telecommunications",
+      "Production": "Side Hero Entertainment Pvt. Ltd.",
+      "Format": "Prime-Time TVC"
+    }
   }
 };
 
 const teamData = {
-  'faizuddin': {
+  faizuddin: {
     name: "Faizuddin Siddiqui",
     role: "Producer & Writer",
     photo: "images/faizuddin.png",
     bio: "Coming from a rich journalism background and being the younger brother of veteran actor Nawazuddin Siddiqui, Faizuddin started his journey in the film industry as a writer with 'Arthi' and 'Adhura Khvaab'. These two stories were nurtured into full-length feature films, and Faiz decided to produce both under his banner, Side Hero Entertainment Pvt. Ltd.\n\nBoth debut films achieved critical acclaim and were officially screened at multiple prestigious film festivals across India and internationally. A visionary storyteller, Faiz dreams of making cinema intimately rooted in human relationships, empathy, and social values.\n\nHe is also passionately committed to social upliftment through his NGO, Lihaaz Foundation. Under these efforts, he has served as a fearless voice for sugarcane farmers in his hometown of Budhana, Muzaffarnagar, producing impactful documentaries like 'Sone Ki Chhadi' (The Gold Stick) to champion agrarian justice."
   },
-  'saba': {
+  saba: {
     name: "Saba Siddiqui",
     role: "Producer",
     photo: "images/saba_modal.jpg",
     bio: "Saba started her career as an educator in Dehradun, bringing over 10 years of leadership and deep pedagogical insight from the education industry. Deeply empathetic to pressing social causes, she has been actively working for community development and rural welfare for years.\n\nTo institutionalize these social upliftment efforts, she co-founded Lihaaz Foundation. As a producer at Side Hero Entertainment, Saba is committed to backing meaningful, responsible cinema that honors human values, family dynamics, and real social realities."
   },
-  'shiv': {
+  shiv: {
     name: "Shiv Sharan Chowdhury",
     role: "Associate Producer",
     photo: "images/shiv_modal.png",
@@ -323,6 +479,7 @@ const teamData = {
 
 function initModals() {
   const modalOverlay = document.getElementById('project-modal');
+  const modalBackdrop = document.getElementById('modal-backdrop-blur');
   const modalTitle = document.getElementById('modal-title');
   const modalCategory = document.getElementById('modal-category');
   const modalPoster = document.getElementById('modal-poster');
@@ -330,8 +487,15 @@ function initModals() {
   const modalSynopsis = document.getElementById('modal-synopsis');
   const modalMetaTable = document.getElementById('modal-meta-table');
   const closeBtn = document.getElementById('modal-close-btn');
+  const inquireBtn = document.getElementById('modal-inquire-btn');
 
   if (!modalOverlay) return;
+
+  function setBackdrop(imageSrc) {
+    if (modalBackdrop && imageSrc) {
+      modalBackdrop.style.backgroundImage = `url('${imageSrc}')`;
+    }
+  }
 
   function openProjectModal(key) {
     const data = projectData[key];
@@ -341,18 +505,47 @@ function initModals() {
     modalCategory.textContent = data.category;
     modalPoster.src = data.poster;
     modalPoster.alt = data.title;
+    setBackdrop(data.poster);
     modalLogline.textContent = data.logline || '';
     modalSynopsis.textContent = data.synopsis || '';
 
-    // Render meta rows
     modalMetaTable.innerHTML = '';
     if (data.meta) {
       for (const [k, v] of Object.entries(data.meta)) {
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${k}</td><td>${v}</td>`;
+        const tdKey = document.createElement('td');
+        const tdVal = document.createElement('td');
+        tdKey.textContent = k;
+        tdVal.textContent = v;
+        tr.appendChild(tdKey);
+        tr.appendChild(tdVal);
         modalMetaTable.appendChild(tr);
       }
     }
+
+    modalOverlay.classList.add('open');
+    document.body.classList.add('no-scroll');
+  }
+
+  function openTeamModal(key) {
+    const team = teamData[key];
+    if (!team) return;
+
+    modalTitle.textContent = team.name;
+    modalCategory.textContent = team.role;
+    modalPoster.src = team.photo;
+    modalPoster.alt = team.name;
+    setBackdrop(team.photo);
+    modalLogline.textContent = `${team.role} — Side Hero Entertainment Pvt. Ltd.`;
+    modalSynopsis.innerHTML = team.bio
+      .split('\n\n')
+      .map((p) => `<p style="margin-bottom:0.85rem;">${p}</p>`)
+      .join('');
+    modalMetaTable.innerHTML = `
+      <tr><td>Organization</td><td>Side Hero Entertainment Pvt. Ltd.</td></tr>
+      <tr><td>Initiative</td><td>Lihaaz Foundation</td></tr>
+      <tr><td>Location</td><td>Mumbai / Uttar Pradesh</td></tr>
+    `;
 
     modalOverlay.classList.add('open');
     document.body.classList.add('no-scroll');
@@ -363,41 +556,29 @@ function initModals() {
     document.body.classList.remove('no-scroll');
   }
 
-  // Trigger from project cards & spotlight
-  document.querySelectorAll('[data-project-key]').forEach(el => {
+  function bindTrigger(el, handler) {
     el.addEventListener('click', (e) => {
       e.preventDefault();
-      const key = el.getAttribute('data-project-key');
-      openProjectModal(key);
+      handler();
     });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handler();
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-project-key]').forEach((el) => {
+    bindTrigger(el, () => openProjectModal(el.getAttribute('data-project-key')));
   });
 
-  // Team Modal triggers
-  document.querySelectorAll('[data-team-key]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      const key = el.getAttribute('data-team-key');
-      const team = teamData[key];
-      if (!team) return;
-
-      modalTitle.textContent = team.name;
-      modalCategory.textContent = team.role;
-      modalPoster.src = team.photo;
-      modalPoster.alt = team.name;
-      modalLogline.textContent = team.role;
-      modalSynopsis.innerHTML = team.bio.replace(/\n\n/g, '<br><br>');
-      modalMetaTable.innerHTML = `
-        <tr><td>Organization</td><td>Side Hero Entertainment Pvt. Ltd.</td></tr>
-        <tr><td>Initiative</td><td>Lihaaz Foundation</td></tr>
-        <tr><td>Location</td><td>Mumbai / Uttar Pradesh</td></tr>
-      `;
-
-      modalOverlay.classList.add('open');
-      document.body.classList.add('no-scroll');
-    });
+  document.querySelectorAll('[data-team-key]').forEach((el) => {
+    bindTrigger(el, () => openTeamModal(el.getAttribute('data-team-key')));
   });
 
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (inquireBtn) inquireBtn.addEventListener('click', closeModal);
 
   modalOverlay.addEventListener('click', (e) => {
     if (e.target === modalOverlay) closeModal();
@@ -411,7 +592,33 @@ function initModals() {
 }
 
 /* ==========================================================================
-   6. Contact Form Handling
+   Copy-to-Clipboard Chips
+   ========================================================================== */
+function initCopyChips() {
+  const chips = document.querySelectorAll('[data-copy]');
+  if (!chips.length) return;
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', async () => {
+      const value = chip.getAttribute('data-copy');
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        const orig = chip.textContent;
+        chip.textContent = 'Copied';
+        showToast(`Copied to clipboard: ${value}`);
+        setTimeout(() => {
+          chip.textContent = orig;
+        }, 1600);
+      } catch {
+        showToast(value);
+      }
+    });
+  });
+}
+
+/* ==========================================================================
+   Contact Form Handling
    ========================================================================== */
 function initContactForm() {
   const form = document.getElementById('contact-form');
@@ -420,6 +627,7 @@ function initContactForm() {
   const fileInput = document.getElementById('file-upload');
   const fileLabel = document.getElementById('file-upload-label');
   const submitBtn = document.getElementById('form-submit-btn');
+  const successBanner = document.getElementById('form-success-banner');
 
   if (textarea && charCount) {
     textarea.addEventListener('input', () => {
@@ -440,29 +648,27 @@ function initContactForm() {
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      
+
       const originalText = submitBtn.innerHTML;
       submitBtn.disabled = true;
-      submitBtn.innerHTML = `
-        <span class="red-dot"></span> Sending Message...
-      `;
+      submitBtn.innerHTML = `<span class="red-dot"></span> Sending Message...`;
+      if (successBanner) successBanner.hidden = true;
 
-      // Realistic response simulation
       setTimeout(() => {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
         form.reset();
         if (charCount) charCount.textContent = '0 / 1000 symbols';
         if (fileLabel) fileLabel.textContent = 'Attach Project Brief / Script (Optional)';
-
-        alert('Thank you! Your submission has been received by Side Hero Entertainment. Our production team will contact you shortly.');
-      }, 1200);
+        if (successBanner) successBanner.hidden = false;
+        showToast('Inquiry submitted to Side Hero Entertainment.');
+      }, 900);
     });
   }
 }
 
 /* ==========================================================================
-   7. Active Nav Link on Scroll
+   Active Nav Link on Scroll
    ========================================================================== */
 function initScrollSpy() {
   const sections = document.querySelectorAll('section[id]');
@@ -470,23 +676,27 @@ function initScrollSpy() {
 
   if (!sections.length || !navLinks.length) return;
 
-  window.addEventListener('scroll', () => {
-    let current = '';
-    const scrollY = window.pageYOffset;
+  window.addEventListener(
+    'scroll',
+    () => {
+      let current = '';
+      const scrollY = window.pageYOffset;
 
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop - 140;
-      const sectionHeight = section.offsetHeight;
-      if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-        current = section.getAttribute('id');
-      }
-    });
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 160;
+        const sectionHeight = section.offsetHeight;
+        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+          current = section.getAttribute('id');
+        }
+      });
 
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${current}`) {
-        link.classList.add('active');
-      }
-    });
-  }, { passive: true });
+      navLinks.forEach((link) => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    },
+    { passive: true }
+  );
 }

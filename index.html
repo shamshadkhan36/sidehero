@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Side Hero Entertainment | Visionary Cinema & Production House</title>
   <meta name="description" content="Side Hero Entertainment is a premier Mumbai-based film and media production company crafting full-feature films, commercials, documentaries, and music videos that captivate global audiences." />
-  
+
   <!-- Open Graph / Meta -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.sideheroentertainment.com/" />
@@ -15,16 +15,29 @@
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="./images/logo.png" />
-  
+
+  <!-- Google Fonts: Editorial Serif + Modern Sans + Cinema Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body class="no-scroll">
 
+  <!-- Atmospheric 35mm Film Grain & Ambient Stage Glows -->
+  <div class="cinema-grain" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Line -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
   <!-- ==========================================================================
-       Preloader (Signature DG Cinema Feature)
+       Preloader (Signature Cinema Slate Reveal)
        ========================================================================== -->
-  <div id="preloader" class="preloader" onclick="dismissPreloader()">
+  <div id="preloader" class="preloader" onclick="dismissPreloader()" role="status" aria-label="Loading Side Hero Entertainment">
     <div class="preloader-stripes">
       <div class="preloader-stripe-wrap"><div class="preloader-stripe"></div></div>
       <div class="preloader-stripe-wrap"><div class="preloader-stripe"></div></div>
@@ -36,36 +49,42 @@
       <div class="preloader-counter">
         <span id="preloader-counter-val" class="counter-number">0</span><span class="counter-symbol">%</span>
       </div>
+      <div class="preloader-progress-track">
+        <div id="preloader-progress-fill" class="preloader-progress-fill"></div>
+      </div>
       <div class="preloader-status">
-        <span class="red-dot"></span> INITIALIZING CINEMATIC REEL
+        <span class="red-dot"></span> INITIALIZING CINEMATIC REEL • 24 FPS
       </div>
     </div>
   </div>
   <script>
     (function(){
       var counter = document.getElementById('preloader-counter-val');
+      var fill = document.getElementById('preloader-progress-fill');
       var preloader = document.getElementById('preloader');
       var start = null;
-      var duration = 1100;
+      var duration = 950;
       function dismiss() {
         if (!preloader || preloader.dataset.done) return;
         preloader.dataset.done = 'true';
         preloader.classList.add('fade-out');
         document.body.classList.remove('no-scroll');
-        setTimeout(function(){ preloader.style.display = 'none'; }, 700);
+        setTimeout(function(){ preloader.style.display = 'none'; }, 750);
       }
       window.dismissPreloader = dismiss;
-      var timer = setTimeout(dismiss, 1600);
+      var timer = setTimeout(dismiss, 1450);
       function step(ts) {
         if (!start) start = ts;
         var p = Math.min((ts - start) / duration, 1);
-        var val = Math.round(p * 100);
+        var ease = 1 - Math.pow(1 - p, 3);
+        var val = Math.round(ease * 100);
         if (counter) counter.textContent = val;
+        if (fill) fill.style.width = val + '%';
         if (p < 1) {
           requestAnimationFrame(step);
         } else {
           clearTimeout(timer);
-          setTimeout(dismiss, 120);
+          setTimeout(dismiss, 100);
         }
       }
       requestAnimationFrame(step);
@@ -75,19 +94,19 @@
   <!-- ==========================================================================
        Header & Navigation
        ========================================================================== -->
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="header-container">
       <a href="#hero" class="brand-wrap">
         <img src="./images/logo.png" alt="Side Hero Entertainment" class="brand-logo" />
         <span class="brand-text-fallback">SIDE HERO <span>CINEMA</span></span>
       </a>
 
-      <nav>
+      <nav aria-label="Main Navigation">
         <ul class="nav-links">
-          <li><a href="#about" class="nav-link">About Us</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#spotlight" class="nav-link">Spotlight</a></li>
           <li><a href="#projects" class="nav-link">Productions</a></li>
-          <li><a href="#team" class="nav-link">Core Team</a></li>
+          <li><a href="#team" class="nav-link">Team</a></li>
           <li><a href="#services" class="nav-link">Services</a></li>
           <li><a href="#commercials" class="nav-link">Commercials</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -95,7 +114,7 @@
       </nav>
 
       <div class="nav-actions">
-        <div class="header-clock-wrap">
+        <div class="header-clock-wrap" title="Mumbai Studio Local Time">
           <span class="red-dot"></span>
           <span id="live-clock" class="live-time">12:00:00 IST</span>
         </div>
@@ -104,17 +123,17 @@
           <span>Get in touch</span>
         </a>
         <button id="mobile-toggle" class="mobile-toggle" aria-label="Open Menu">
-          Menu
+          <span>Menu</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Mobile Drawer -->
-  <div id="mobile-drawer" class="mobile-drawer">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-top">
       <span class="eyebrow">Side Hero Navigation</span>
-      <button id="mobile-drawer-close" class="mobile-toggle" style="display:flex;">Close</button>
+      <button id="mobile-drawer-close" class="mobile-toggle mobile-close-btn" aria-label="Close Menu">Close</button>
     </div>
     <ul class="mobile-nav-list">
       <li><a href="#about" class="mobile-nav-link">About Us</a></li>
@@ -126,7 +145,7 @@
       <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
     </ul>
     <div class="mobile-drawer-footer">
-      <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">
+      <div class="mobile-drawer-meta">
         info@sideheroentertainment.com • Mumbai, India
       </div>
       <a href="#contact" class="btn-solid-red" style="width: 100%;">Get in touch</a>
@@ -138,202 +157,217 @@
        ========================================================================== -->
   <section id="hero" class="hero-section">
     <!-- Camera Viewfinder HUD Crosshair Corners -->
-    <svg class="hud-corner top-left" viewBox="0 0 90 60" fill="none">
-      <path d="M1 59V1H89" stroke="#F8F3F3" stroke-width="1.5" stroke-linecap="round" />
+    <svg class="hud-corner top-left" viewBox="0 0 90 60" fill="none" aria-hidden="true">
+      <path d="M1 59V1H89" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
     </svg>
-    <svg class="hud-corner top-right" viewBox="0 0 90 60" fill="none">
-      <path d="M89 59V1H1" stroke="#F8F3F3" stroke-width="1.5" stroke-linecap="round" />
+    <svg class="hud-corner top-right" viewBox="0 0 90 60" fill="none" aria-hidden="true">
+      <path d="M89 59V1H1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
     </svg>
-    <svg class="hud-corner bottom-left" viewBox="0 0 90 60" fill="none">
-      <path d="M1 1V59H89" stroke="#F8F3F3" stroke-width="1.5" stroke-linecap="round" />
+    <svg class="hud-corner bottom-left" viewBox="0 0 90 60" fill="none" aria-hidden="true">
+      <path d="M1 1V59H89" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
     </svg>
-    <svg class="hud-corner bottom-right" viewBox="0 0 90 60" fill="none">
-      <path d="M89 1V59H1" stroke="#F8F3F3" stroke-width="1.5" stroke-linecap="round" />
+    <svg class="hud-corner bottom-right" viewBox="0 0 90 60" fill="none" aria-hidden="true">
+      <path d="M89 1V59H1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
     </svg>
 
-    <div class="hero-meta-badge">
-      <span class="red-dot"></span> REC [●] 4K RAW • 24 FPS • CINEMATIC REEL
+    <div class="hero-header-stack">
+      <div class="hero-meta-badge">
+        <span class="red-dot"></span>
+        <span>REC • 4K RAW • 24 FPS • 2.39:1 ANAMORPHIC</span>
+      </div>
+
+      <h1 class="hero-title">
+        Side Hero <span class="serif-italic">Entertainment</span>
+      </h1>
     </div>
 
-    <h1 class="hero-title">Side Hero Entertainment</h1>
-
-    <!-- CURVED SCREEN MASK CONTAINER (DG Cinema Lens Mask Signature) -->
+    <!-- CURVED SCREEN MASK CONTAINER (Anamorphic Lens Viewport) -->
     <div class="carousel-viewport-wrapper">
       <div class="swiper-side-fade left"></div>
       <div class="swiper-side-fade right"></div>
 
       <!-- Continuous Infinite Marquee Reel Track -->
       <div class="marquee-track">
-        <!-- Film 1: No Land's Man -->
-        <div class="film-reel-card" data-project-key="nolandsman">
-          <img src="./images/nolandsman_poster.jpg" alt="No Land's Man" loading="lazy" />
+        <!-- Set 1 -->
+        <div class="film-reel-card" data-project-key="nolandsman" role="button" tabindex="0">
+          <img src="./images/nolandsman_poster.jpg" alt="No Land's Man" />
           <div class="film-reel-overlay">
             <span class="film-reel-tag">International Feature</span>
             <div class="film-reel-title">No Land's Man</div>
             <div class="film-reel-meta">Nawazuddin Siddiqui • A.R. Rahman</div>
           </div>
+          <span class="reel-card-cue">Dossier ↗</span>
         </div>
 
-        <!-- Film 2: Section 108 -->
-        <div class="film-reel-card" data-project-key="section108">
-          <img src="./images/section108_thumb.jpg" alt="Section 108" loading="lazy" />
-          <div class="film-reel-overlay">
-            <span class="film-reel-tag">Investigative Thriller</span>
-            <div class="film-reel-title">Section 108</div>
-            <div class="film-reel-meta">Dir. Rasikh Khan • Regina Cassandra</div>
-          </div>
-        </div>
-
-        <!-- Film 3: Arthi -->
-        <div class="film-reel-card" data-project-key="arthi">
-          <img src="./images/arthi_poster.jpg" alt="Arthi" loading="lazy" />
-          <div class="film-reel-overlay">
-            <span class="film-reel-tag">Festival Acclaimed Feature</span>
-            <div class="film-reel-title">Arthi</div>
-            <div class="film-reel-meta">Created by Faizuddin Siddiqui</div>
-          </div>
-        </div>
-
-        <!-- Film 4: Adhura Khvaab -->
-        <div class="film-reel-card" data-project-key="adhurakhvaab">
-          <img src="./images/adhura_poster.jpg" alt="Adhura Khvaab" loading="lazy" />
-          <div class="film-reel-overlay">
-            <span class="film-reel-tag">Festival Feature Drama</span>
-            <div class="film-reel-title">Adhura Khvaab</div>
-            <div class="film-reel-meta">Sonia Sharma • Ali Merchant</div>
-          </div>
-        </div>
-
-        <!-- Film 5: Costao -->
-        <div class="film-reel-card" data-project-key="costao">
-          <img src="./images/costao.jpg" alt="COSTAO" loading="lazy" />
+        <div class="film-reel-card" data-project-key="costao" role="button" tabindex="0">
+          <img src="./images/costao.jpg" alt="COSTAO" />
           <div class="film-reel-overlay">
             <span class="film-reel-tag">Feature Film</span>
             <div class="film-reel-title">COSTAO</div>
             <div class="film-reel-meta">Nawazuddin Siddiqui • Priya Bapat</div>
           </div>
+          <span class="reel-card-cue">Dossier ↗</span>
         </div>
 
-        <!-- Film 6: Main Actor Nahi Hu -->
-        <div class="film-reel-card" data-project-key="mainactor">
-          <img src="./images/main_actor.jpg" alt="Main Actor Nahi Hu" loading="lazy" />
+        <div class="film-reel-card" data-project-key="section108" role="button" tabindex="0">
+          <img src="./images/section108_thumb.jpg" alt="Section 108" />
+          <div class="film-reel-overlay">
+            <span class="film-reel-tag">Investigative Thriller</span>
+            <div class="film-reel-title">Section 108</div>
+            <div class="film-reel-meta">Dir. Rasikh Khan • Regina Cassandra</div>
+          </div>
+          <span class="reel-card-cue">Dossier ↗</span>
+        </div>
+
+        <div class="film-reel-card" data-project-key="arthi" role="button" tabindex="0">
+          <img src="./images/arthi_poster.jpg" alt="Arthi" />
+          <div class="film-reel-overlay">
+            <span class="film-reel-tag">Festival Acclaimed</span>
+            <div class="film-reel-title">Arthi</div>
+            <div class="film-reel-meta">Created by Faizuddin Siddiqui</div>
+          </div>
+          <span class="reel-card-cue">Dossier ↗</span>
+        </div>
+
+        <div class="film-reel-card" data-project-key="adhurakhvaab" role="button" tabindex="0">
+          <img src="./images/adhura_poster.jpg" alt="Adhura Khvaab" />
+          <div class="film-reel-overlay">
+            <span class="film-reel-tag">Festival Drama</span>
+            <div class="film-reel-title">Adhura Khvaab</div>
+            <div class="film-reel-meta">Sonia Sharma • Ali Merchant</div>
+          </div>
+          <span class="reel-card-cue">Dossier ↗</span>
+        </div>
+
+        <div class="film-reel-card" data-project-key="mainactor" role="button" tabindex="0">
+          <img src="./images/main_actor.jpg" alt="Main Actor Nahi Hu" />
           <div class="film-reel-overlay">
             <span class="film-reel-tag">Independent Feature</span>
             <div class="film-reel-title">Main Actor Nahi Hu</div>
             <div class="film-reel-meta">Dir. Aditya Kripalani</div>
           </div>
+          <span class="reel-card-cue">Dossier ↗</span>
         </div>
 
-        <!-- Film 7: Sone Ki Chhadi -->
-        <div class="film-reel-card" data-project-key="sonekichhadi">
-          <img src="./images/sone_ki_chhadi.jpg" alt="Sone Ki Chhadi" loading="lazy" />
+        <div class="film-reel-card" data-project-key="sonekichhadi" role="button" tabindex="0">
+          <img src="./images/sone_ki_chhadi.jpg" alt="Sone Ki Chhadi" />
           <div class="film-reel-overlay">
             <span class="film-reel-tag">Documentary</span>
             <div class="film-reel-title">Sone Ki Chhadi</div>
             <div class="film-reel-meta">Sugarcane Farmers of Western UP</div>
           </div>
+          <span class="reel-card-cue">Dossier ↗</span>
         </div>
 
-        <!-- Music 8: Ishq Bayan Nahi Hota -->
-        <div class="film-reel-card" data-project-key="ishqbayan">
-          <img src="./images/ishq_bayan.png" alt="Ishq Bayan Nahi Hota" loading="lazy" />
+        <div class="film-reel-card" data-project-key="ishqbayan" role="button" tabindex="0">
+          <img src="./images/ishq_bayan.png" alt="Ishq Bayan Nahi Hota" />
           <div class="film-reel-overlay">
-            <span class="film-reel-tag">Original Music Single</span>
+            <span class="film-reel-tag">Music Single</span>
             <div class="film-reel-title">Ishq Bayan Nahi Hota</div>
             <div class="film-reel-meta">Produced by Side Hero</div>
           </div>
+          <span class="reel-card-cue">Dossier ↗</span>
         </div>
 
-        <!-- Commercial 9: Satbet -->
-        <div class="film-reel-card" data-project-key="section108">
-          <img src="./images/ad_satbet.jpg" alt="Commercial Ad" loading="lazy" />
+        <div class="film-reel-card" data-project-key="yanta" role="button" tabindex="0">
+          <img src="./images/yanta.jpg" alt="Yanta" />
           <div class="film-reel-overlay">
-            <span class="film-reel-tag">Commercial Ad Film</span>
-            <div class="film-reel-title">SATBET.COM Campaign</div>
-            <div class="film-reel-meta">Featuring Nawazuddin Siddiqui</div>
+            <span class="film-reel-tag">Music Single</span>
+            <div class="film-reel-title">Yanta</div>
+            <div class="film-reel-meta">Original Music Production</div>
           </div>
+          <span class="reel-card-cue">Dossier ↗</span>
         </div>
 
-        <!-- DUPLICATE SET FOR SEAMLESS 100% INFINITE LOOP -->
-        <div class="film-reel-card" data-project-key="nolandsman">
-          <img src="./images/nolandsman_poster.jpg" alt="No Land's Man" loading="lazy" />
+        <!-- Set 2 (Seamless Loop) -->
+        <div class="film-reel-card" data-project-key="nolandsman" role="button" tabindex="0">
+          <img src="./images/nolandsman_poster.jpg" alt="No Land's Man" />
           <div class="film-reel-overlay">
             <span class="film-reel-tag">International Feature</span>
             <div class="film-reel-title">No Land's Man</div>
             <div class="film-reel-meta">Nawazuddin Siddiqui • A.R. Rahman</div>
           </div>
+          <span class="reel-card-cue">Dossier ↗</span>
         </div>
 
-        <div class="film-reel-card" data-project-key="section108">
-          <img src="./images/section108_thumb.jpg" alt="Section 108" loading="lazy" />
-          <div class="film-reel-overlay">
-            <span class="film-reel-tag">Investigative Thriller</span>
-            <div class="film-reel-title">Section 108</div>
-            <div class="film-reel-meta">Dir. Rasikh Khan • Regina Cassandra</div>
-          </div>
-        </div>
-
-        <div class="film-reel-card" data-project-key="arthi">
-          <img src="./images/arthi_poster.jpg" alt="Arthi" loading="lazy" />
-          <div class="film-reel-overlay">
-            <span class="film-reel-tag">Festival Acclaimed Feature</span>
-            <div class="film-reel-title">Arthi</div>
-            <div class="film-reel-meta">Created by Faizuddin Siddiqui</div>
-          </div>
-        </div>
-
-        <div class="film-reel-card" data-project-key="adhurakhvaab">
-          <img src="./images/adhura_poster.jpg" alt="Adhura Khvaab" loading="lazy" />
-          <div class="film-reel-overlay">
-            <span class="film-reel-tag">Festival Feature Drama</span>
-            <div class="film-reel-title">Adhura Khvaab</div>
-            <div class="film-reel-meta">Sonia Sharma • Ali Merchant</div>
-          </div>
-        </div>
-
-        <div class="film-reel-card" data-project-key="costao">
-          <img src="./images/costao.jpg" alt="COSTAO" loading="lazy" />
+        <div class="film-reel-card" data-project-key="costao" role="button" tabindex="0">
+          <img src="./images/costao.jpg" alt="COSTAO" />
           <div class="film-reel-overlay">
             <span class="film-reel-tag">Feature Film</span>
             <div class="film-reel-title">COSTAO</div>
             <div class="film-reel-meta">Nawazuddin Siddiqui • Priya Bapat</div>
           </div>
+          <span class="reel-card-cue">Dossier ↗</span>
         </div>
 
-        <div class="film-reel-card" data-project-key="mainactor">
-          <img src="./images/main_actor.jpg" alt="Main Actor Nahi Hu" loading="lazy" />
+        <div class="film-reel-card" data-project-key="section108" role="button" tabindex="0">
+          <img src="./images/section108_thumb.jpg" alt="Section 108" />
+          <div class="film-reel-overlay">
+            <span class="film-reel-tag">Investigative Thriller</span>
+            <div class="film-reel-title">Section 108</div>
+            <div class="film-reel-meta">Dir. Rasikh Khan • Regina Cassandra</div>
+          </div>
+          <span class="reel-card-cue">Dossier ↗</span>
+        </div>
+
+        <div class="film-reel-card" data-project-key="arthi" role="button" tabindex="0">
+          <img src="./images/arthi_poster.jpg" alt="Arthi" />
+          <div class="film-reel-overlay">
+            <span class="film-reel-tag">Festival Acclaimed</span>
+            <div class="film-reel-title">Arthi</div>
+            <div class="film-reel-meta">Created by Faizuddin Siddiqui</div>
+          </div>
+          <span class="reel-card-cue">Dossier ↗</span>
+        </div>
+
+        <div class="film-reel-card" data-project-key="adhurakhvaab" role="button" tabindex="0">
+          <img src="./images/adhura_poster.jpg" alt="Adhura Khvaab" />
+          <div class="film-reel-overlay">
+            <span class="film-reel-tag">Festival Drama</span>
+            <div class="film-reel-title">Adhura Khvaab</div>
+            <div class="film-reel-meta">Sonia Sharma • Ali Merchant</div>
+          </div>
+          <span class="reel-card-cue">Dossier ↗</span>
+        </div>
+
+        <div class="film-reel-card" data-project-key="mainactor" role="button" tabindex="0">
+          <img src="./images/main_actor.jpg" alt="Main Actor Nahi Hu" />
           <div class="film-reel-overlay">
             <span class="film-reel-tag">Independent Feature</span>
             <div class="film-reel-title">Main Actor Nahi Hu</div>
             <div class="film-reel-meta">Dir. Aditya Kripalani</div>
           </div>
+          <span class="reel-card-cue">Dossier ↗</span>
         </div>
 
-        <div class="film-reel-card" data-project-key="sonekichhadi">
-          <img src="./images/sone_ki_chhadi.jpg" alt="Sone Ki Chhadi" loading="lazy" />
+        <div class="film-reel-card" data-project-key="sonekichhadi" role="button" tabindex="0">
+          <img src="./images/sone_ki_chhadi.jpg" alt="Sone Ki Chhadi" />
           <div class="film-reel-overlay">
             <span class="film-reel-tag">Documentary</span>
             <div class="film-reel-title">Sone Ki Chhadi</div>
             <div class="film-reel-meta">Sugarcane Farmers of Western UP</div>
           </div>
+          <span class="reel-card-cue">Dossier ↗</span>
         </div>
 
-        <div class="film-reel-card" data-project-key="ishqbayan">
-          <img src="./images/ishq_bayan.png" alt="Ishq Bayan Nahi Hota" loading="lazy" />
+        <div class="film-reel-card" data-project-key="ishqbayan" role="button" tabindex="0">
+          <img src="./images/ishq_bayan.png" alt="Ishq Bayan Nahi Hota" />
           <div class="film-reel-overlay">
-            <span class="film-reel-tag">Original Music Single</span>
+            <span class="film-reel-tag">Music Single</span>
             <div class="film-reel-title">Ishq Bayan Nahi Hota</div>
             <div class="film-reel-meta">Produced by Side Hero</div>
           </div>
+          <span class="reel-card-cue">Dossier ↗</span>
         </div>
 
-        <div class="film-reel-card" data-project-key="section108">
-          <img src="./images/ad_satbet.jpg" alt="Commercial Ad" loading="lazy" />
+        <div class="film-reel-card" data-project-key="yanta" role="button" tabindex="0">
+          <img src="./images/yanta.jpg" alt="Yanta" />
           <div class="film-reel-overlay">
-            <span class="film-reel-tag">Commercial Ad Film</span>
-            <div class="film-reel-title">SATBET.COM Campaign</div>
-            <div class="film-reel-meta">Featuring Nawazuddin Siddiqui</div>
+            <span class="film-reel-tag">Music Single</span>
+            <div class="film-reel-title">Yanta</div>
+            <div class="film-reel-meta">Original Music Production</div>
           </div>
+          <span class="reel-card-cue">Dossier ↗</span>
         </div>
       </div>
     </div>
@@ -341,10 +375,21 @@
     <!-- Hero Content Bottom & Technical Exposure Ruler -->
     <div class="hero-content-bottom">
       <p class="hero-tagline">
-        We make movies, Full-feature, Shorts, Tele-films, Digital, Corporate Videos and Ad Films. The kind that goes well with popcorn and nimboo paani — igniting your brain's frontal cortex to make you laugh, cry, and sigh.
+        We make movies, Full-feature, Shorts, Tele-films, Digital, Corporate Videos and Ad Films. The kind that goes well with popcorn and <em>nimboo paani</em> — igniting your brain's frontal cortex to make you laugh, cry, and sigh.
       </p>
 
-      <div class="exposure-ruler">
+      <div class="hero-cta-row">
+        <a href="#projects" class="btn-solid-red">
+          <span>Explore Productions</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#spotlight" class="btn-primary">
+          <span class="red-dot"></span>
+          <span>Flagship Spotlight</span>
+        </a>
+      </div>
+
+      <div class="exposure-ruler" aria-hidden="true">
         <div class="ruler-ticks">3 . . 2 . . 1 . . 0 . . 1 . . 2 . . 3</div>
         <div class="ruler-needle"></div>
       </div>
@@ -352,13 +397,37 @@
   </section>
 
   <!-- ==========================================================================
+       Studio Metrics Band
+       ========================================================================== -->
+  <div class="studio-metrics-band reveal-on-scroll">
+    <div class="studio-metrics-inner">
+      <div class="metric-cell">
+        <div class="metric-val">14<span class="metric-accent">+</span></div>
+        <div class="metric-label">Films, Docs & Campaigns</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-val">2.39<span class="metric-accent">:1</span></div>
+        <div class="metric-label">Anamorphic Cinema Craft</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-val">Global</div>
+        <div class="metric-label">Festival & Streaming Reach</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-val">Mumbai</div>
+        <div class="metric-label">Versova Production Hub</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
        Philosophy / About Us ("We Embody Art in Visuals")
        ========================================================================== -->
   <section id="about" class="section">
-    <div class="section-header-wrap">
+    <div class="section-header-wrap reveal-on-scroll">
       <div class="section-header-left">
         <span class="eyebrow">Our Philosophy</span>
-        <h2 class="section-title">We embody art in visuals</h2>
+        <h2 class="section-title">We embody <span class="serif-italic">art in visuals</span></h2>
       </div>
       <p class="section-desc">
         In an era of information overload, developing content that is original, meaningful, and impacting lives is critical to our company's mission. In short, we value your choice, and your time.
@@ -366,12 +435,19 @@
     </div>
 
     <div class="philosophy-grid">
-      <div class="philosophy-visual-stack">
-        <div class="visual-card-bg-1"></div>
-        <div class="visual-card-bg-2"></div>
+      <!-- Layered Cinema Poster Stack (Clean, high-res aspect-matched frames) -->
+      <div class="philosophy-visual-stack reveal-on-scroll">
+        <div class="visual-card-bg-1">
+          <img src="./images/costao.jpg" alt="COSTAO Still" loading="lazy" />
+        </div>
+        <div class="visual-card-bg-2">
+          <img src="./images/sone_ki_chhadi.jpg" alt="Sone Ki Chhadi Documentary" loading="lazy" />
+        </div>
         <div class="visual-card-main">
-          <img src="./images/team_banner.png" alt="Side Hero Production Set" loading="lazy" />
+          <img src="./images/arthi_poster.jpg" alt="Arthi Feature Film Poster" loading="lazy" />
+          <div class="visual-card-vignette"></div>
           <div class="hud-stamp">
+            <span class="red-dot"></span>
             <span>SIDE HERO PRODUCTION</span> • 35MM FRAME 2.39:1
           </div>
         </div>
@@ -379,34 +455,34 @@
 
       <div>
         <ul class="philosophy-list">
-          <li class="philosophy-item">
+          <li class="philosophy-item reveal-on-scroll">
             <div class="item-number">01</div>
             <div class="item-content">
-              <h3>IMAGINE: Original & Impactful</h3>
+              <h3>IMAGINE — Original &amp; Impactful</h3>
               <p>Bringing bold, uncompromised concepts to life through distinctive style and authentic human narrative that stays with the viewer long after the credits roll.</p>
             </div>
           </li>
 
-          <li class="philosophy-item">
+          <li class="philosophy-item reveal-on-scroll">
             <div class="item-number">02</div>
             <div class="item-content">
-              <h3>INSPIRE: Rooted in Social Values</h3>
+              <h3>INSPIRE — Rooted in Social Values</h3>
               <p>Elevating cinematic expression with stories of human relationships and grassroots struggles, from international festivals to rural agricultural advocacy via Lihaaz Foundation.</p>
             </div>
           </li>
 
-          <li class="philosophy-item">
+          <li class="philosophy-item reveal-on-scroll">
             <div class="item-number">03</div>
             <div class="item-content">
-              <h3>ENGAGE: The Collective Power of Talent</h3>
+              <h3>ENGAGE — Collective Power of Talent</h3>
               <p>From on-screen artists and directors to lead technicians and back-office visionaries — piecing together a cohesive, world-class team that conjures celluloid dreams to reality.</p>
             </div>
           </li>
 
-          <li class="philosophy-item">
+          <li class="philosophy-item reveal-on-scroll">
             <div class="item-number">04</div>
             <div class="item-content">
-              <h3>ENTERTAIN: Audience First Commitment</h3>
+              <h3>ENTERTAIN — Audience First Commitment</h3>
               <p>We respect that you choose cinema over other valuable time. Every frame we produce is dedicated to honoring your choice with unforgettable cinematic excellence.</p>
             </div>
           </li>
@@ -416,13 +492,13 @@
   </section>
 
   <!-- ==========================================================================
-       Section: Spotlight Feature ("On Set / Marquee Production")
+       Section: Spotlight Feature ("On Set / Flagship Production")
        ========================================================================== -->
   <section id="spotlight" class="section">
-    <div class="section-header-wrap">
+    <div class="section-header-wrap reveal-on-scroll">
       <div class="section-header-left">
         <span class="eyebrow">On Set • Flagship Production</span>
-        <h2 class="section-title">No Land's Man</h2>
+        <h2 class="section-title">No Land's <span class="serif-italic">Man</span></h2>
       </div>
       <div>
         <button class="btn-primary" data-project-key="nolandsman">
@@ -432,12 +508,13 @@
       </div>
     </div>
 
-    <div class="spotlight-card">
+    <div class="spotlight-card reveal-on-scroll">
+      <div class="spotlight-ambient-orb" aria-hidden="true"></div>
       <div class="spotlight-grid">
         <div class="spotlight-info">
           <div class="spotlight-badge-row">
             <span class="badge-pill">International Feature Film</span>
-            <span class="badge-pill">Global Festival Circuit</span>
+            <span class="badge-pill badge-pill-neutral">Global Festival Circuit</span>
           </div>
 
           <h3 class="spotlight-title">No Land's Man</h3>
@@ -456,7 +533,7 @@
               <div class="meta-item-value">Mostofa Sarwar Farooki</div>
             </div>
             <div>
-              <div class="meta-item-label">Music & Score</div>
+              <div class="meta-item-label">Music &amp; Score</div>
               <div class="meta-item-value">A.R. Rahman</div>
             </div>
             <div>
@@ -469,45 +546,59 @@
             </div>
           </div>
 
-          <div style="display: flex; gap: 1rem; align-items: center; margin-top: 0.5rem;">
+          <div class="spotlight-actions">
             <button class="btn-solid-red" data-project-key="nolandsman">View Project Dossier</button>
             <a href="#contact" class="btn-primary">Collaborate With Us</a>
           </div>
         </div>
 
-        <!-- 3D Perspective Fan Cards (DG Cinema Signature Scammer Stack) -->
+        <!-- 3D Perspective Fan Cards (Clean Portrait Posters) -->
         <div class="spotlight-visual-fan">
-          <div class="fan-card left-2"><img src="./images/nolandsman_banner.png" alt="Still" /></div>
-          <div class="fan-card left-1"><img src="./images/section108_banner.png" alt="Still" /></div>
-          <div class="fan-card center" data-project-key="nolandsman">
+          <div class="fan-card left-2" data-project-key="adhurakhvaab" title="Adhura Khvaab">
+            <img src="./images/adhura_poster.jpg" alt="Adhura Khvaab Poster" loading="lazy" />
+          </div>
+          <div class="fan-card left-1" data-project-key="section108" title="Section 108">
+            <img src="./images/section108_thumb.jpg" alt="Section 108 Poster" loading="lazy" />
+          </div>
+          <div class="fan-card center" data-project-key="nolandsman" title="No Land's Man">
             <img src="./images/nolandsman_poster.jpg" alt="No Land's Man Poster" />
           </div>
-          <div class="fan-card right-1"><img src="./images/arthi_banner.jpg" alt="Still" /></div>
-          <div class="fan-card right-2"><img src="./images/adhurakhvaab_banner.jpg" alt="Still" /></div>
+          <div class="fan-card right-1" data-project-key="costao" title="COSTAO">
+            <img src="./images/costao.jpg" alt="COSTAO Poster" loading="lazy" />
+          </div>
+          <div class="fan-card right-2" data-project-key="arthi" title="Arthi">
+            <img src="./images/arthi_poster.jpg" alt="Arthi Poster" loading="lazy" />
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ==========================================================================
-       Typographic Visionaries Ribbon (DG Cinema Signature Feature)
+       Typographic Visionaries Ribbon
        ========================================================================== -->
-  <section class="visionaries-ribbon-section">
+  <section class="visionaries-ribbon-section reveal-on-scroll">
     <div class="visionaries-container">
       <div class="ribbon-eyebrow">
         <span class="eyebrow">Visionaries Behind Side Hero</span>
       </div>
 
       <div class="ribbon-text-flow">
-        Our team 
-        <span class="ribbon-pill-img"><img src="./images/faizuddin.png" alt="Faizuddin" /></span>
-        redefines 
-        <span class="highlight-red">cinematic storytelling</span>
-        with 
-        <span class="ribbon-pill-img"><img src="./images/saba.png" alt="Saba" /></span>
-        originality & 
-        <span class="highlight-red">excellence</span>
-        <span class="ribbon-pill-img"><img src="./images/shiv.png" alt="Shiv" /></span>
+        Our team
+        <button class="ribbon-pill-img" data-team-key="faizuddin" title="Faizuddin Siddiqui — Read Bio" aria-label="View Faizuddin Siddiqui bio">
+          <img src="./images/faizuddin.png" alt="Faizuddin Siddiqui" />
+        </button>
+        redefines
+        <span class="highlight-red serif-italic">cinematic storytelling</span>
+        with
+        <button class="ribbon-pill-img" data-team-key="saba" title="Saba Siddiqui — Read Bio" aria-label="View Saba Siddiqui bio">
+          <img src="./images/saba.png" alt="Saba Siddiqui" />
+        </button>
+        originality &amp;
+        <span class="highlight-red serif-italic">excellence</span>
+        <button class="ribbon-pill-img" data-team-key="shiv" title="Shiv Sharan Chowdhury — Read Bio" aria-label="View Shiv Sharan Chowdhury bio">
+          <img src="./images/shiv.png" alt="Shiv Sharan Chowdhury" />
+        </button>
       </div>
 
       <div class="ribbon-cta">
@@ -520,31 +611,32 @@
        Projects & Productions (Filterable Interactive Grid)
        ========================================================================== -->
   <section id="projects" class="section">
-    <div class="section-header-wrap">
+    <div class="section-header-wrap reveal-on-scroll">
       <div class="section-header-left">
-        <span class="eyebrow">Portfolio & Repertoire</span>
-        <h2 class="section-title">Films & Songs</h2>
+        <span class="eyebrow">Portfolio &amp; Repertoire</span>
+        <h2 class="section-title">Films &amp; <span class="serif-italic">Songs</span></h2>
       </div>
       <p class="section-desc">
-        Explore our curated collection of feature films, festival premieres, social documentaries, and hit music videos produced under the Side Hero banner.
+        Explore our curated collection of feature films, festival premieres, social documentaries, hit music videos, and national brand campaigns.
       </p>
     </div>
 
     <!-- Category Filter Tabs -->
-    <div class="filter-tabs">
-      <button class="filter-btn active" data-filter="all">All Productions</button>
-      <button class="filter-btn" data-filter="film">Feature Films</button>
-      <button class="filter-btn" data-filter="documentary">Documentaries</button>
-      <button class="filter-btn" data-filter="song">Music & Songs</button>
-      <button class="filter-btn" data-filter="ad">Commercial Ads</button>
+    <div class="filter-tabs reveal-on-scroll" role="tablist" aria-label="Filter productions">
+      <button class="filter-btn active" data-filter="all">All Productions <span class="filter-count">12</span></button>
+      <button class="filter-btn" data-filter="film">Feature Films <span class="filter-count">6</span></button>
+      <button class="filter-btn" data-filter="documentary">Documentaries <span class="filter-count">1</span></button>
+      <button class="filter-btn" data-filter="song">Music &amp; Songs <span class="filter-count">2</span></button>
+      <button class="filter-btn" data-filter="ad">Commercial Ads <span class="filter-count">3</span></button>
     </div>
 
     <!-- Projects Grid -->
     <div class="projects-grid">
       <!-- 1. No Land's Man -->
-      <div class="project-card" data-category="film" data-project-key="nolandsman">
+      <article class="project-card spotlight-hover" data-category="film" data-project-key="nolandsman" tabindex="0">
         <div class="project-thumb-wrap">
           <img src="./images/nolandsman_poster.jpg" alt="No Land's Man" loading="lazy" />
+          <div class="project-thumb-gradient"></div>
           <span class="project-category-tag">Feature Film</span>
         </div>
         <div class="project-details">
@@ -557,16 +649,17 @@
             </p>
           </div>
           <div class="project-card-footer">
-            <span class="btn-card-action">View Details →</span>
+            <span class="btn-card-action">View Dossier <span>→</span></span>
             <span class="badge-pill">Global Feature</span>
           </div>
         </div>
-      </div>
+      </article>
 
       <!-- 2. Section 108 -->
-      <div class="project-card" data-category="film" data-project-key="section108">
+      <article class="project-card spotlight-hover" data-category="film" data-project-key="section108" tabindex="0">
         <div class="project-thumb-wrap">
           <img src="./images/section108_thumb.jpg" alt="Section 108" loading="lazy" />
+          <div class="project-thumb-gradient"></div>
           <span class="project-category-tag">Feature Film</span>
         </div>
         <div class="project-details">
@@ -575,20 +668,21 @@
             <p class="project-card-meta">
               <strong>Director:</strong> Rasikh Khan<br />
               <strong>Starring:</strong> Nawazuddin Siddiqui, Regina Cassandra<br />
-              <strong>Producer:</strong> Cinemawala & Side Hero
+              <strong>Producer:</strong> Cinemawala &amp; Side Hero
             </p>
           </div>
           <div class="project-card-footer">
-            <span class="btn-card-action">View Details →</span>
+            <span class="btn-card-action">View Dossier <span>→</span></span>
             <span class="badge-pill">Thriller</span>
           </div>
         </div>
-      </div>
+      </article>
 
       <!-- 3. Arthi -->
-      <div class="project-card" data-category="film" data-project-key="arthi">
+      <article class="project-card spotlight-hover" data-category="film" data-project-key="arthi" tabindex="0">
         <div class="project-thumb-wrap">
           <img src="./images/arthi_poster.jpg" alt="Arthi" loading="lazy" />
+          <div class="project-thumb-gradient"></div>
           <span class="project-category-tag">Feature Film</span>
         </div>
         <div class="project-details">
@@ -601,16 +695,17 @@
             </p>
           </div>
           <div class="project-card-footer">
-            <span class="btn-card-action">View Details →</span>
+            <span class="btn-card-action">View Dossier <span>→</span></span>
             <span class="badge-pill">Festival Acclaimed</span>
           </div>
         </div>
-      </div>
+      </article>
 
       <!-- 4. Adhura Khvaab -->
-      <div class="project-card" data-category="film" data-project-key="adhurakhvaab">
+      <article class="project-card spotlight-hover" data-category="film" data-project-key="adhurakhvaab" tabindex="0">
         <div class="project-thumb-wrap">
           <img src="./images/adhura_poster.jpg" alt="Adhura Khvaab" loading="lazy" />
+          <div class="project-thumb-gradient"></div>
           <span class="project-category-tag">Feature Film</span>
         </div>
         <div class="project-details">
@@ -623,38 +718,40 @@
             </p>
           </div>
           <div class="project-card-footer">
-            <span class="btn-card-action">View Details →</span>
+            <span class="btn-card-action">View Dossier <span>→</span></span>
             <span class="badge-pill">Festival Drama</span>
           </div>
         </div>
-      </div>
+      </article>
 
       <!-- 5. COSTAO -->
-      <div class="project-card" data-category="film" data-project-key="costao">
+      <article class="project-card spotlight-hover" data-category="film" data-project-key="costao" tabindex="0">
         <div class="project-thumb-wrap">
           <img src="./images/costao.jpg" alt="COSTAO" loading="lazy" />
+          <div class="project-thumb-gradient"></div>
           <span class="project-category-tag">Feature Film</span>
         </div>
         <div class="project-details">
           <div>
             <h3 class="project-card-title">COSTAO</h3>
             <p class="project-card-meta">
-              <strong>Directors:</strong> Sejal Shah & Bhavesh Mandalia<br />
+              <strong>Directors:</strong> Sejal Shah &amp; Bhavesh Mandalia<br />
               <strong>Starring:</strong> Nawazuddin Siddiqui, Priya Bapat<br />
               <strong>Producers:</strong> Bhanushali Studios, Side Hero, Bombay Fables
             </p>
           </div>
           <div class="project-card-footer">
-            <span class="btn-card-action">View Details →</span>
-            <span class="badge-pill">Coming Soon</span>
+            <span class="btn-card-action">View Dossier <span>→</span></span>
+            <span class="badge-pill">ZEE5 Original</span>
           </div>
         </div>
-      </div>
+      </article>
 
       <!-- 6. Main Actor Nahi Hu -->
-      <div class="project-card" data-category="film" data-project-key="mainactor">
+      <article class="project-card spotlight-hover" data-category="film" data-project-key="mainactor" tabindex="0">
         <div class="project-thumb-wrap">
           <img src="./images/main_actor.jpg" alt="Main Actor Nahi Hu" loading="lazy" />
+          <div class="project-thumb-gradient"></div>
           <span class="project-category-tag">Feature Film</span>
         </div>
         <div class="project-details">
@@ -663,20 +760,21 @@
             <p class="project-card-meta">
               <strong>Director:</strong> Aditya Kripalani<br />
               <strong>Starring:</strong> Nawazuddin Siddiqui, Chitrangda Chakraborty<br />
-              <strong>Producers:</strong> Side Hero & Mumba Devi Films
+              <strong>Producers:</strong> Side Hero &amp; Mumba Devi Films
             </p>
           </div>
           <div class="project-card-footer">
-            <span class="btn-card-action">View Details →</span>
+            <span class="btn-card-action">View Dossier <span>→</span></span>
             <span class="badge-pill">Independent</span>
           </div>
         </div>
-      </div>
+      </article>
 
       <!-- 7. Sone Ki Chhadi -->
-      <div class="project-card" data-category="documentary" data-project-key="sonekichhadi">
+      <article class="project-card spotlight-hover" data-category="documentary" data-project-key="sonekichhadi" tabindex="0">
         <div class="project-thumb-wrap">
           <img src="./images/sone_ki_chhadi.jpg" alt="Sone Ki Chhadi" loading="lazy" />
+          <div class="project-thumb-gradient"></div>
           <span class="project-category-tag">Documentary</span>
         </div>
         <div class="project-details">
@@ -689,16 +787,17 @@
             </p>
           </div>
           <div class="project-card-footer">
-            <span class="btn-card-action">View Details →</span>
+            <span class="btn-card-action">View Dossier <span>→</span></span>
             <span class="badge-pill">Social Impact</span>
           </div>
         </div>
-      </div>
+      </article>
 
       <!-- 8. Ishq Bayan Nahi Hota -->
-      <div class="project-card" data-category="song" data-project-key="ishqbayan">
+      <article class="project-card spotlight-hover" data-category="song" data-project-key="ishqbayan" tabindex="0">
         <div class="project-thumb-wrap">
           <img src="./images/ishq_bayan.png" alt="Ishq Bayan Nahi Hota" loading="lazy" />
+          <div class="project-thumb-gradient"></div>
           <span class="project-category-tag">Music Single</span>
         </div>
         <div class="project-details">
@@ -711,16 +810,17 @@
             </p>
           </div>
           <div class="project-card-footer">
-            <span class="btn-card-action">View Details →</span>
+            <span class="btn-card-action">View Dossier <span>→</span></span>
             <span class="badge-pill">Music Video</span>
           </div>
         </div>
-      </div>
+      </article>
 
       <!-- 9. Yanta -->
-      <div class="project-card" data-category="song" data-project-key="yanta">
+      <article class="project-card spotlight-hover" data-category="song" data-project-key="yanta" tabindex="0">
         <div class="project-thumb-wrap">
           <img src="./images/yanta.jpg" alt="Yanta" loading="lazy" />
+          <div class="project-thumb-gradient"></div>
           <span class="project-category-tag">Music Single</span>
         </div>
         <div class="project-details">
@@ -732,16 +832,17 @@
             </p>
           </div>
           <div class="project-card-footer">
-            <span class="btn-card-action">View Details →</span>
+            <span class="btn-card-action">View Dossier <span>→</span></span>
             <span class="badge-pill">Original Song</span>
           </div>
         </div>
-      </div>
+      </article>
 
       <!-- 10. Satbet Commercial -->
-      <div class="project-card" data-category="ad">
-        <div class="project-thumb-wrap">
+      <article class="project-card spotlight-hover" data-category="ad" data-project-key="satbet" tabindex="0">
+        <div class="project-thumb-wrap thumb-landscape">
           <img src="./images/ad_satbet.jpg" alt="Satbet" loading="lazy" />
+          <div class="project-thumb-gradient"></div>
           <span class="project-category-tag">Ad Film</span>
         </div>
         <div class="project-details">
@@ -754,16 +855,17 @@
             </p>
           </div>
           <div class="project-card-footer">
-            <span class="btn-card-action">Commercial Ad</span>
+            <span class="btn-card-action">View Campaign <span>→</span></span>
             <span class="badge-pill">Brand Film</span>
           </div>
         </div>
-      </div>
+      </article>
 
       <!-- 11. HDFC ERGO Ad 1 -->
-      <div class="project-card" data-category="ad">
+      <article class="project-card spotlight-hover" data-category="ad" data-project-key="hdfc1" tabindex="0">
         <div class="project-thumb-wrap">
           <img src="./images/ad_hdfc1.jpg" alt="HDFC ERGO" loading="lazy" />
+          <div class="project-thumb-gradient"></div>
           <span class="project-category-tag">Ad Film</span>
         </div>
         <div class="project-details">
@@ -771,20 +873,21 @@
             <h3 class="project-card-title">HDFC ERGO Campaign 01</h3>
             <p class="project-card-meta">
               <strong>Client:</strong> HDFC ERGO General Insurance<br />
-              <strong>Category:</strong> High-Conversion TV & Digital Ad
+              <strong>Category:</strong> High-Conversion TV &amp; Digital Ad
             </p>
           </div>
           <div class="project-card-footer">
-            <span class="btn-card-action">Commercial Ad</span>
+            <span class="btn-card-action">View Campaign <span>→</span></span>
             <span class="badge-pill">BFSI Client</span>
           </div>
         </div>
-      </div>
+      </article>
 
       <!-- 12. Vodafone Ad -->
-      <div class="project-card" data-category="ad">
-        <div class="project-thumb-wrap">
+      <article class="project-card spotlight-hover" data-category="ad" data-project-key="vodafone" tabindex="0">
+        <div class="project-thumb-wrap thumb-landscape">
           <img src="./images/ad_vodafone.jpg" alt="Vodafone" loading="lazy" />
+          <div class="project-thumb-gradient"></div>
           <span class="project-category-tag">Ad Film</span>
         </div>
         <div class="project-details">
@@ -796,11 +899,11 @@
             </p>
           </div>
           <div class="project-card-footer">
-            <span class="btn-card-action">Commercial Ad</span>
+            <span class="btn-card-action">View Campaign <span>→</span></span>
             <span class="badge-pill">Telecom Client</span>
           </div>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 
@@ -808,10 +911,10 @@
        Core Team Section ("Visionaries Behind Side Hero")
        ========================================================================== -->
   <section id="team" class="section">
-    <div class="section-header-wrap">
+    <div class="section-header-wrap reveal-on-scroll">
       <div class="section-header-left">
-        <span class="eyebrow">Leadership & Creative Core</span>
-        <h2 class="section-title">Core Team</h2>
+        <span class="eyebrow">Leadership &amp; Creative Core</span>
+        <h2 class="section-title">Core <span class="serif-italic">Team</span></h2>
       </div>
       <p class="section-desc">
         We are always on the lookout for visionary talent. Meet the producers and creative executives steering the future of Side Hero Entertainment.
@@ -820,35 +923,39 @@
 
     <div class="team-grid">
       <!-- Faizuddin Siddiqui -->
-      <div class="team-card">
+      <div class="team-card spotlight-hover reveal-on-scroll" data-team-key="faizuddin" role="button" tabindex="0">
         <div class="team-photo-wrap">
           <div class="team-hud-tl"></div>
           <div class="team-hud-tr"></div>
           <div class="team-hud-bl"></div>
           <div class="team-hud-br"></div>
           <img src="./images/faizuddin.png" alt="Faizuddin Siddiqui" loading="lazy" />
+          <div class="team-photo-vignette"></div>
+          <span class="team-hud-code">DIR / PROD • 01</span>
         </div>
         <div class="team-card-body">
           <h3 class="team-card-name">Faizuddin Siddiqui</h3>
-          <div class="team-card-role">Producer & Writer</div>
+          <div class="team-card-role">Producer &amp; Writer</div>
           <p class="team-card-bio">
             Coming from a journalism background and being the younger brother of veteran actor Nawazuddin Siddiqui, Faiz started his industry journey as a writer with “Arthi” and “Adhura Khvaab”. Both stories were developed into full feature films produced under Side Hero Entertainment and screened at prestigious festivals in India and abroad. Through his NGO Lihaaz Foundation, he champions sugarcane farmers in Western UP.
           </p>
-          <button class="team-bio-toggle" data-team-key="faizuddin">
+          <span class="team-bio-toggle">
             <span>Read Full Story</span>
             <span class="red-dot"></span>
-          </button>
+          </span>
         </div>
       </div>
 
       <!-- Saba Siddiqui -->
-      <div class="team-card">
+      <div class="team-card spotlight-hover reveal-on-scroll" data-team-key="saba" role="button" tabindex="0">
         <div class="team-photo-wrap">
           <div class="team-hud-tl"></div>
           <div class="team-hud-tr"></div>
           <div class="team-hud-bl"></div>
           <div class="team-hud-br"></div>
-          <img src="./images/saba.png" alt="Saba Siddiqui" loading="lazy" />
+          <img src="./images/saba_modal.jpg" alt="Saba Siddiqui" loading="lazy" />
+          <div class="team-photo-vignette"></div>
+          <span class="team-hud-code">PRODUCER • 02</span>
         </div>
         <div class="team-card-body">
           <h3 class="team-card-name">Saba Siddiqui</h3>
@@ -856,21 +963,23 @@
           <p class="team-card-bio">
             Saba started her career as a schoolteacher in Dehradun and brings over 10 years of professional experience in education. Dedicated to real social issues, she co-founded the NGO Lihaaz Foundation. As a producer at Side Hero Entertainment, she is committed to producing meaningful cinema rich in human values and hard-hitting social truth.
           </p>
-          <button class="team-bio-toggle" data-team-key="saba">
+          <span class="team-bio-toggle">
             <span>Read Full Story</span>
             <span class="red-dot"></span>
-          </button>
+          </span>
         </div>
       </div>
 
       <!-- Shiv Sharan Chowdhury -->
-      <div class="team-card">
+      <div class="team-card spotlight-hover reveal-on-scroll" data-team-key="shiv" role="button" tabindex="0">
         <div class="team-photo-wrap">
           <div class="team-hud-tl"></div>
           <div class="team-hud-tr"></div>
           <div class="team-hud-bl"></div>
           <div class="team-hud-br"></div>
-          <img src="./images/shiv.png" alt="Shiv Sharan Chowdhury" loading="lazy" />
+          <img src="./images/shiv_modal.png" alt="Shiv Sharan Chowdhury" loading="lazy" />
+          <div class="team-photo-vignette"></div>
+          <span class="team-hud-code">ASSOC. PROD • 03</span>
         </div>
         <div class="team-card-body">
           <h3 class="team-card-name">Shiv Sharan Chowdhury</h3>
@@ -878,10 +987,10 @@
           <p class="team-card-bio">
             Shiv brings ~25 years of seasoned expertise across Star News, Star TV, INX Media, Sony Sports, and leading film production houses. Currently engaged as Associate Producer at Side Hero Entertainment, his experience spans project execution, post-production, channel integration, and end-to-end studio operations.
           </p>
-          <button class="team-bio-toggle" data-team-key="shiv">
+          <span class="team-bio-toggle">
             <span>Read Full Story</span>
             <span class="red-dot"></span>
-          </button>
+          </span>
         </div>
       </div>
     </div>
@@ -891,10 +1000,10 @@
        Services Section ("Beyond Filmmaking")
        ========================================================================== -->
   <section id="services" class="section">
-    <div class="section-header-wrap">
+    <div class="section-header-wrap reveal-on-scroll">
       <div class="section-header-left">
         <span class="eyebrow">Our Capabilities</span>
-        <h2 class="section-title">Beyond Filmmaking</h2>
+        <h2 class="section-title">Beyond <span class="serif-italic">Filmmaking</span></h2>
       </div>
       <p class="section-desc">
         Comprehensive production solutions across the full spectrum of entertainment — ensuring a seamless, high-fidelity journey from script to screen.
@@ -903,12 +1012,14 @@
 
     <div class="services-grid">
       <!-- Service 1 -->
-      <div class="service-card">
-        <div class="service-icon-wrap">
-          <!-- DG Cinema Geometric Camera Aperture SVG -->
-          <svg viewBox="0 0 32 32">
-            <path d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32ZM24.8 8C24.8 7.5 24.5 7 24 7H8C7.5 7 7 7.5 7 8V24C7 24.5 7.5 25 8 25H24C24.5 25 24.8 24.5 24.8 24V8Z" />
-          </svg>
+      <div class="service-card spotlight-hover reveal-on-scroll">
+        <div class="service-card-top">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 32 32">
+              <path d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32ZM24.8 8C24.8 7.5 24.5 7 24 7H8C7.5 7 7 7.5 7 8V24C7 24.5 7.5 25 8 25H24C24.5 25 24.8 24.5 24.8 24V8Z" />
+            </svg>
+          </div>
+          <span class="service-num">01</span>
         </div>
         <div>
           <h3 class="service-title">Feature Film Production</h3>
@@ -919,15 +1030,17 @@
       </div>
 
       <!-- Service 2 -->
-      <div class="service-card">
-        <div class="service-icon-wrap">
-          <!-- DG Cinema Geometric Prism SVG -->
-          <svg viewBox="0 0 32 32">
-            <path d="M4.98 32.17C2.21 27.8 0.66 22.1 0.66 16.17C0.66 10.24 2.21 4.54 4.98 0.17V32.17ZM32.66 32.17C28.42 32.17 24.35 30.49 21.35 27.49C18.35 24.49 16.66 20.42 16.66 16.17C16.66 11.93 18.35 7.86 21.35 4.86C24.35 1.86 28.42 0.17 32.66 0.17L32.66 32.17Z" />
-          </svg>
+      <div class="service-card spotlight-hover reveal-on-scroll">
+        <div class="service-card-top">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 32 32">
+              <path d="M4.98 32.17C2.21 27.8 0.66 22.1 0.66 16.17C0.66 10.24 2.21 4.54 4.98 0.17V32.17ZM32.66 32.17C28.42 32.17 24.35 30.49 21.35 27.49C18.35 24.49 16.66 20.42 16.66 16.17C16.66 11.93 18.35 7.86 21.35 4.86C24.35 1.86 28.42 0.17 32.66 0.17L32.66 32.17Z" />
+            </svg>
+          </div>
+          <span class="service-num">02</span>
         </div>
         <div>
-          <h3 class="service-title">Commercials & Brand Ads</h3>
+          <h3 class="service-title">Commercials &amp; Brand Ads</h3>
           <p class="service-desc">
             High-converting television and digital brand campaigns for major industry leaders including HDFC ERGO, Vodafone, Lotus365, and Satbet.
           </p>
@@ -935,12 +1048,14 @@
       </div>
 
       <!-- Service 3 -->
-      <div class="service-card">
-        <div class="service-icon-wrap">
-          <!-- DG Cinema Geometric Wave SVG -->
-          <svg viewBox="0 0 32 32">
-            <path d="M27.64 27.49C24.64 30.49 20.57 32.17 16.33 32.17V16.21C16.31 20.61 12.73 24.17 8.33 24.17C3.91 24.17 0.33 20.59 0.33 16.17C0.33 11.75 3.91 8.17 8.33 8.17C12.73 8.17 16.31 11.74 16.33 16.14L16.33 0.17C20.57 0.17 24.64 1.86 27.64 4.86C30.64 7.86 32.33 11.93 32.33 16.17C32.33 20.42 30.64 24.49 27.64 27.49Z" />
-          </svg>
+      <div class="service-card spotlight-hover reveal-on-scroll">
+        <div class="service-card-top">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 32 32">
+              <path d="M27.64 27.49C24.64 30.49 20.57 32.17 16.33 32.17V16.21C16.31 20.61 12.73 24.17 8.33 24.17C3.91 24.17 0.33 20.59 0.33 16.17C0.33 11.75 3.91 8.17 8.33 8.17C12.73 8.17 16.31 11.74 16.33 16.14L16.33 0.17C20.57 0.17 24.64 1.86 27.64 4.86C30.64 7.86 32.33 11.93 32.33 16.17C32.33 20.42 30.64 24.49 27.64 27.49Z" />
+            </svg>
+          </div>
+          <span class="service-num">03</span>
         </div>
         <div>
           <h3 class="service-title">Social Impact Documentaries</h3>
@@ -951,16 +1066,19 @@
       </div>
 
       <!-- Service 4 -->
-      <div class="service-card">
-        <div class="service-icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18V5l12-2v13"></path>
-            <circle cx="6" cy="18" r="3"></circle>
-            <circle cx="18" cy="16" r="3"></circle>
-          </svg>
+      <div class="service-card spotlight-hover reveal-on-scroll">
+        <div class="service-card-top">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </div>
+          <span class="service-num">04</span>
         </div>
         <div>
-          <h3 class="service-title">Music Videos & Audio Production</h3>
+          <h3 class="service-title">Music Videos &amp; Audio Production</h3>
           <p class="service-desc">
             Complete visual conception and audio mastering for original soundtrack singles and music videos like "Ishq Bayan Nahi Hota" and "Yanta".
           </p>
@@ -968,15 +1086,18 @@
       </div>
 
       <!-- Service 5 -->
-      <div class="service-card">
-        <div class="service-icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
-            <polyline points="17 2 12 7 7 2"></polyline>
-          </svg>
+      <div class="service-card spotlight-hover reveal-on-scroll">
+        <div class="service-card-top">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+              <polyline points="17 2 12 7 7 2"></polyline>
+            </svg>
+          </div>
+          <span class="service-num">05</span>
         </div>
         <div>
-          <h3 class="service-title">Line Production & Execution</h3>
+          <h3 class="service-title">Line Production &amp; Execution</h3>
           <p class="service-desc">
             Flawless on-ground execution across India: location scouting, crew coordination, government permits, high-end camera packages, and post-production.
           </p>
@@ -984,15 +1105,18 @@
       </div>
 
       <!-- Service 6 -->
-      <div class="service-card">
-        <div class="service-icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="23 7 16 12 23 17 23 7"></polygon>
-            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
-          </svg>
+      <div class="service-card spotlight-hover reveal-on-scroll">
+        <div class="service-card-top">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+          </div>
+          <span class="service-num">06</span>
         </div>
         <div>
-          <h3 class="service-title">Corporate & Digital Films</h3>
+          <h3 class="service-title">Corporate &amp; Digital Films</h3>
           <p class="service-desc">
             Premium cinematic corporate brand films and digital series crafted for modern platforms with compelling visual storytelling.
           </p>
@@ -1005,10 +1129,10 @@
        Commercials & Brand Ads Showcase
        ========================================================================== -->
   <section id="commercials" class="section">
-    <div class="section-header-wrap">
+    <div class="section-header-wrap reveal-on-scroll">
       <div class="section-header-left">
         <span class="eyebrow">Client Collaborations</span>
-        <h2 class="section-title">Brand & Commercial Ads</h2>
+        <h2 class="section-title">Brand &amp; <span class="serif-italic">Commercial Ads</span></h2>
       </div>
       <p class="section-desc">
         A glimpse into commercial campaigns executed by Side Hero Entertainment for top corporate institutions and consumer brands.
@@ -1016,43 +1140,48 @@
     </div>
 
     <div class="commercials-grid">
-      <div class="commercial-card">
+      <div class="commercial-card commercial-featured spotlight-hover reveal-on-scroll" data-project-key="satbet" role="button" tabindex="0">
         <img src="./images/ad_satbet.jpg" alt="Satbet" loading="lazy" />
         <div class="commercial-overlay">
           <span class="commercial-client-badge">Satbet.com</span>
           <div class="commercial-title">Celebrity Campaign with Nawazuddin Siddiqui</div>
+          <span class="commercial-cue">Inspect Campaign ↗</span>
         </div>
       </div>
 
-      <div class="commercial-card">
+      <div class="commercial-card spotlight-hover reveal-on-scroll" data-project-key="hdfc1" role="button" tabindex="0">
         <img src="./images/ad_hdfc1.jpg" alt="HDFC ERGO 1" loading="lazy" />
         <div class="commercial-overlay">
           <span class="commercial-client-badge">HDFC ERGO</span>
           <div class="commercial-title">General Insurance Campaign A</div>
+          <span class="commercial-cue">Inspect Campaign ↗</span>
         </div>
       </div>
 
-      <div class="commercial-card">
+      <div class="commercial-card spotlight-hover reveal-on-scroll" data-project-key="lotus365" role="button" tabindex="0">
         <img src="./images/ad_lotus365.jpg" alt="Lotus365" loading="lazy" />
         <div class="commercial-overlay">
           <span class="commercial-client-badge">Lotus365</span>
           <div class="commercial-title">Digital Gaming Campaign</div>
+          <span class="commercial-cue">Inspect Campaign ↗</span>
         </div>
       </div>
 
-      <div class="commercial-card">
+      <div class="commercial-card spotlight-hover reveal-on-scroll" data-project-key="hdfc2" role="button" tabindex="0">
         <img src="./images/ad_hdfc2.jpg" alt="HDFC ERGO 2" loading="lazy" />
         <div class="commercial-overlay">
           <span class="commercial-client-badge">HDFC ERGO</span>
           <div class="commercial-title">General Insurance Campaign B</div>
+          <span class="commercial-cue">Inspect Campaign ↗</span>
         </div>
       </div>
 
-      <div class="commercial-card">
+      <div class="commercial-card spotlight-hover reveal-on-scroll" data-project-key="vodafone" role="button" tabindex="0">
         <img src="./images/ad_vodafone.jpg" alt="Vodafone" loading="lazy" />
         <div class="commercial-overlay">
           <span class="commercial-client-badge">Vodafone Telecom</span>
           <div class="commercial-title">National TV Commercial</div>
+          <span class="commercial-cue">Inspect Campaign ↗</span>
         </div>
       </div>
     </div>
@@ -1062,10 +1191,10 @@
        Contact Us ("Drop Us A Line!")
        ========================================================================== -->
   <section id="contact" class="section">
-    <div class="section-header-wrap">
+    <div class="section-header-wrap reveal-on-scroll">
       <div class="section-header-left">
         <span class="eyebrow">Contact Studio</span>
-        <h2 class="section-title">Drop Us A Line!</h2>
+        <h2 class="section-title">Drop Us A <span class="serif-italic">Line!</span></h2>
       </div>
       <p class="section-desc">
         Whether you are pitching a script, commissioning a commercial ad, or seeking an experienced line production partner in India, reach out to our team.
@@ -1074,10 +1203,10 @@
 
     <div class="contact-section-wrap">
       <!-- Contact Information -->
-      <div class="contact-info-col">
+      <div class="contact-info-col reveal-on-scroll">
         <div class="contact-block">
           <div class="contact-icon-frame">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
               <circle cx="12" cy="10" r="3"></circle>
             </svg>
@@ -1094,36 +1223,38 @@
 
         <div class="contact-block">
           <div class="contact-icon-frame">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
               <polyline points="22,6 12,13 2,6"></polyline>
             </svg>
           </div>
           <div>
             <div class="contact-block-label">Official Email</div>
-            <div class="contact-block-value">
+            <div class="contact-block-value contact-copy-row">
               <a href="mailto:info@sideheroentertainment.com">info@sideheroentertainment.com</a>
+              <button type="button" class="copy-chip" data-copy="info@sideheroentertainment.com" title="Copy Email">Copy</button>
             </div>
           </div>
         </div>
 
         <div class="contact-block">
           <div class="contact-icon-frame">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
             </svg>
           </div>
           <div>
             <div class="contact-block-label">Direct Phone</div>
-            <div class="contact-block-value">
-              <a href="tel:02231944384">022 31944384</a> / +91 (22) 31944384
+            <div class="contact-block-value contact-copy-row">
+              <span><a href="tel:02231944384">022 31944384</a> / +91 (22) 31944384</span>
+              <button type="button" class="copy-chip" data-copy="+91 22 31944384" title="Copy Phone">Copy</button>
             </div>
           </div>
         </div>
 
         <div class="contact-block">
           <div class="contact-icon-frame">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
@@ -1138,7 +1269,7 @@
       </div>
 
       <!-- Luxury Contact Form -->
-      <div class="contact-form-wrap">
+      <div class="contact-form-wrap reveal-on-scroll">
         <form id="contact-form">
           <div class="form-row-2">
             <div class="form-group">
@@ -1159,8 +1290,8 @@
               <option value="feature">Feature Film Co-Production</option>
               <option value="commercial">Commercial / Ad Film Campaign</option>
               <option value="documentary">Social Impact Documentary</option>
-              <option value="music">Music Video & Audio Single</option>
-              <option value="line">Line Production & Location Support in India</option>
+              <option value="music">Music Video &amp; Audio Single</option>
+              <option value="line">Line Production &amp; Location Support in India</option>
               <option value="talent">Talent / General Inquiry</option>
             </select>
           </div>
@@ -1174,7 +1305,7 @@
           <div class="form-group">
             <label class="form-label" for="file-upload">Attachment (Pitch Deck / Script)</label>
             <input type="file" id="file-upload" style="display: none;" accept=".pdf,.doc,.docx" />
-            <button type="button" class="btn-primary" style="width: 100%; justify-content: center;" onclick="document.getElementById('file-upload').click()">
+            <button type="button" class="btn-primary btn-upload" onclick="document.getElementById('file-upload').click()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
               </svg>
@@ -1185,6 +1316,13 @@
           <button type="submit" id="form-submit-btn" class="btn-solid-red" style="width: 100%;">
             Send Production Inquiry
           </button>
+
+          <div id="form-success-banner" class="form-success-banner" hidden>
+            <span class="status-dot"></span>
+            <div>
+              <strong>Inquiry Received</strong> — Thank you for reaching out to Side Hero Entertainment. Our production team will respond shortly.
+            </div>
+          </div>
         </form>
       </div>
     </div>
@@ -1193,8 +1331,9 @@
   <!-- ==========================================================================
        Interactive Project & Bio Modal (Popup Dialog)
        ========================================================================== -->
-  <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true">
+  <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-container">
+      <div class="modal-backdrop-blur" id="modal-backdrop-blur" aria-hidden="true"></div>
       <button id="modal-close-btn" class="modal-close-btn" aria-label="Close dialog">
         ✕
       </button>
@@ -1202,7 +1341,7 @@
       <div class="modal-header-row">
         <div>
           <span id="modal-category" class="eyebrow" style="color: var(--color-red);">Feature Film</span>
-          <h2 id="modal-title" class="section-title" style="margin-top: 0.25rem;">Project Title</h2>
+          <h2 id="modal-title" class="section-title" style="margin-top: 0.35rem;">Project Title</h2>
         </div>
       </div>
 
@@ -1214,7 +1353,7 @@
         <div class="modal-content-details">
           <div>
             <div class="modal-section-title">Logline</div>
-            <p id="modal-logline" class="modal-text" style="font-style: italic; color: var(--text-primary);"></p>
+            <p id="modal-logline" class="modal-text modal-logline-quote"></p>
           </div>
 
           <div>
@@ -1229,8 +1368,8 @@
             </table>
           </div>
 
-          <div style="margin-top: 1rem;">
-            <a href="#contact" class="btn-solid-red" onclick="document.getElementById('project-modal').classList.remove('open'); document.body.classList.remove('no-scroll');">
+          <div class="modal-cta-row">
+            <a href="#contact" id="modal-inquire-btn" class="btn-solid-red">
               Inquire About This Project
             </a>
           </div>
@@ -1238,6 +1377,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Toast Notification -->
+  <div id="studio-toast" class="studio-toast" role="status" aria-live="polite"></div>
 
   <!-- ==========================================================================
        Footer
@@ -1250,7 +1392,7 @@
             <img src="./images/logo.png" alt="Side Hero Logo" class="brand-logo" />
             <span class="brand-text-fallback">SIDE HERO <span>CINEMA</span></span>
           </a>
-          <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 420px; margin-top: 0.5rem;">
+          <p class="footer-tagline">
             Side Hero Entertainment Pvt. Ltd. — Committed to crafting visionary, socially grounded, and emotionally resonant cinema.
           </p>
         </div>
@@ -1285,7 +1427,7 @@
         </div>
         <div class="system-status-indicator">
           <span class="status-dot"></span>
-          <span>STUDIO & PRODUCTION SYSTEMS OPERATIONAL</span>
+          <span>STUDIO &amp; PRODUCTION SYSTEMS OPERATIONAL</span>
         </div>
       </div>
     </div>
