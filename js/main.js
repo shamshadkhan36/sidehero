@@ -271,6 +271,19 @@ function initProjectFilters() {
    Interactive Project & Bio Modals
    ========================================================================== */
 const projectData = {
+  rajputregiment: {
+    title: "RAJPUT REGIMENT",
+    category: "Upcoming Feature Film • Military Drama",
+    poster: "images/rajput%20regiment.jpeg",
+    logline: "An emotionally powerful fictional military drama exploring the bond of duty, honour, and unconditional love between a father and son serving in the Indian Army.",
+    synopsis: "RAJPUT REGIMENT is an emotionally powerful fictional military drama that explores the bond between a father and son, both portrayed as serving in the Indian Army. Set against the backdrop of military discipline, courage, sacrifice and patriotism, the film tells a compelling story of duty, family, honour and unconditional love. Through an inspiring journey of truth and determination, it highlights the human emotions behind a soldier's uniform.",
+    meta: {
+      "Genre": "Fictional Military Drama",
+      "Produced By": "Faizuddin Siddiqui",
+      "Presented By": "Side Hero Entertainment Pvt. Ltd.",
+      "Status": "Upcoming Production"
+    }
+  },
   nolandsman: {
     title: "No Land's Man",
     category: "International Feature Film",
@@ -624,24 +637,12 @@ function initContactForm() {
   const form = document.getElementById('contact-form');
   const textarea = document.getElementById('form-message');
   const charCount = document.getElementById('char-count');
-  const fileInput = document.getElementById('file-upload');
-  const fileLabel = document.getElementById('file-upload-label');
   const submitBtn = document.getElementById('form-submit-btn');
   const successBanner = document.getElementById('form-success-banner');
 
   if (textarea && charCount) {
     textarea.addEventListener('input', () => {
       charCount.textContent = `${textarea.value.length} / 1000 symbols`;
-    });
-  }
-
-  if (fileInput && fileLabel) {
-    fileInput.addEventListener('change', () => {
-      if (fileInput.files.length > 0) {
-        fileLabel.textContent = `Attached: ${fileInput.files[0].name}`;
-      } else {
-        fileLabel.textContent = 'Attach Project Brief / Script (Optional)';
-      }
     });
   }
 
@@ -659,7 +660,6 @@ function initContactForm() {
         submitBtn.innerHTML = originalText;
         form.reset();
         if (charCount) charCount.textContent = '0 / 1000 symbols';
-        if (fileLabel) fileLabel.textContent = 'Attach Project Brief / Script (Optional)';
         if (successBanner) successBanner.hidden = false;
         showToast('Inquiry submitted to Side Hero Entertainment.');
       }, 900);
