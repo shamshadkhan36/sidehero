@@ -2923,21 +2923,30 @@ a {
   min-height: 180px;
 }
 
+.tile-poster-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  transition: opacity var(--transition-smooth), transform var(--transition-smooth);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.upcoming-title-tile.has-poster:hover .tile-poster-img {
+  opacity: 0.78;
+  transform: scale(1.04);
+}
+
 .upcoming-title-tile.has-poster::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(180deg, rgba(7, 11, 21, 0.25) 0%, rgba(7, 11, 21, 0.82) 100%), var(--tile-poster);
-  background-size: cover;
-  background-position: center;
-  opacity: 0.88;
-  transition: opacity var(--transition-smooth), transform var(--transition-smooth);
-  z-index: 0;
-}
-
-.upcoming-title-tile.has-poster:hover::before {
-  opacity: 0.92;
-  transform: scale(1.04);
+  background: linear-gradient(180deg, rgba(7, 11, 21, 0.25) 0%, rgba(7, 11, 21, 0.85) 100%);
+  z-index: 1;
+  pointer-events: none;
 }
 
 .upcoming-title-tile .tile-project-name {
