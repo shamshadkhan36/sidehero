@@ -1263,7 +1263,7 @@ a {
 }
 
 /* ==========================================================================
-   Section: Spotlight Feature ("No Land's Man")
+   Section: Spotlight Feature ("Naqaab")
    ========================================================================== */
 .spotlight-card {
   position: relative;
@@ -1751,7 +1751,9 @@ a {
    ========================================================================== */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 900px;
+  margin-inline: auto;
   gap: 2rem;
 }
 
@@ -2176,6 +2178,16 @@ a {
   background-color: #080D18;
 }
 
+.form-select option {
+  background: #FFFFFF;
+  color: #111827;
+}
+
+.form-select option:checked {
+  background: #E2A53B;
+  color: #111827;
+}
+
 .form-textarea {
   resize: vertical;
   min-height: 125px;
@@ -2485,13 +2497,9 @@ a {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.02);
-  transition: all var(--transition-fast);
-}
-
-.footer-social-link:hover {
-  color: #FFFFFF;
-  border-color: var(--color-red);
-  background: var(--color-red-dim);
+  cursor: default;
+  pointer-events: none;
+  user-select: none;
 }
 
 .footer-bottom {

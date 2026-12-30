@@ -284,19 +284,81 @@ const projectData = {
       "Status": "Upcoming Production"
     }
   },
-  nolandsman: {
-    title: "No Land's Man",
-    category: "International Feature Film",
-    poster: "images/nolandsman_poster.jpg",
-    logline: "A poignant, globe-trotting drama about identity, displacement, and love amidst escalating global xenophobia and religious profiling.",
-    synopsis: "No Land's Man follows a South Asian man whose journey through America and Australia forces him into a maze of complex identities, deception, and moral survival. Produced in collaboration with Academy Award-winning maestro A.R. Rahman and acclaimed director Mostofa Sarwar Farooki, the film stars Nawazuddin Siddiqui alongside Megan Mitchell in an unforgettable performance.",
+  kaliyamardan: {
+    title: "KALIYA MARDAN",
+    category: "Upcoming Feature Film",
+    poster: "images/kaliya_mardan.jpeg",
+    logline: "An upcoming theatrical project created by Faizuddin Siddiqui and presented by Side Hero Entertainment.",
+    synopsis: "KALIYA MARDAN is an upcoming Side Hero Entertainment production created by Faizuddin Siddiqui.",
     meta: {
-      "Director": "Mostofa Sarwar Farooki",
-      "Producers": "Side Hero Entertainment, A.R. Rahman, Mostofa Sarwar Farooki",
-      "Music Composer": "A.R. Rahman",
-      "Starring": "Nawazuddin Siddiqui & Megan Mitchell",
-      "Language": "English, Hindi, Bengali",
-      "Format": "Feature Film (Cinema 4K)"
+      "Created By": "Faizuddin Siddiqui",
+      "Presented By": "Side Hero Entertainment",
+      "Status": "Upcoming Production"
+    }
+  },
+  kadamtaal: {
+    title: "KADAM TAAL",
+    category: "Upcoming Feature Film",
+    poster: "images/kadam_taal.jpg",
+    logline: "An upcoming Side Hero Entertainment production created by Faizuddin Siddiqui.",
+    synopsis: "KADAM TAAL is an upcoming Side Hero Entertainment production created by Faizuddin Siddiqui.",
+    meta: {
+      "Created By": "Faizuddin Siddiqui",
+      "Presented By": "Side Hero Entertainment",
+      "Status": "Upcoming Production"
+    }
+  },
+  bangkokmehanuman: {
+    title: "BANGKOK ME HANUMAN",
+    category: "Upcoming Feature Film",
+    poster: "images/bangkok_me_hanuman.jpeg",
+    logline: "An upcoming action-drama created by Faizuddin Siddiqui and presented by Side Hero Entertainment.",
+    synopsis: "BANGKOK ME HANUMAN is an upcoming Side Hero Entertainment production created by Faizuddin Siddiqui.",
+    meta: {
+      "Created By": "Faizuddin Siddiqui",
+      "Presented By": "Side Hero Entertainment",
+      "Status": "Upcoming Production"
+    }
+  },
+  golkabaddi: {
+    title: "GOL KABADDI",
+    category: "Upcoming Feature Film • Romantic Thriller",
+    poster: "images/gol_kabaddi.jpeg",
+    logline: "A romantic thriller movie by Faizuddin Siddiqui, presented by Side Hero Entertainment.",
+    synopsis: "GOL KABADDI is an upcoming romantic thriller feature film by Faizuddin Siddiqui under Side Hero Entertainment.",
+    meta: {
+      "Genre": "Romantic Thriller",
+      "By": "Faizuddin Siddiqui",
+      "Presented By": "Side Hero Entertainment",
+      "Status": "Upcoming Production"
+    }
+  },
+  shantivahan: {
+    title: "SHANTI VAHAN",
+    category: "Upcoming Feature Film",
+    poster: "images/shanti_vahan.jpeg",
+    logline: "Goli Se Goli Tak Ka Safar — concept by Faizuddin Siddiqui, presented by Side Hero Entertainment.",
+    synopsis: "SHANTI VAHAN (Goli Se Goli Tak Ka Safar) is an upcoming Side Hero Entertainment presentation, concept by Faizuddin Siddiqui.",
+    meta: {
+      "Tagline": "Goli Se Goli Tak Ka Safar",
+      "Concept By": "Faizuddin Siddiqui",
+      "Presented By": "Side Hero Entertainment",
+      "Status": "Upcoming Production"
+    }
+  },
+  naqaab: {
+    title: "Naqaab",
+    category: "Live Comedy-Thriller • Stage Play",
+    poster: "images/NAQAAB POSTER_CLEAN.png",
+    logline: "A live comedy-thriller stage experience starring Nawazuddin Siddiqui, blending drama, suspense, and humor.",
+    synopsis: "Naqaab is a Hindi and Urdu theatrical production marking Nawazuddin Siddiqui's return to stage acting after 25 years. Siddiqui performs multiple characters alongside Shora Siddiqui and Shri Deshpande. The stage play toured the USA from mid-July through August 1, 2026, with stops including Chicago/Naperville, Hempstead, Stafford/Houston, Dallas, and San Jose.",
+    meta: {
+      "Lead Performer": "Nawazuddin Siddiqui",
+      "Cast": "Nawazuddin Siddiqui, Shora Siddiqui, Shri Deshpande",
+      "Format": "Live Theatre • Comedy-Thriller",
+      "Languages": "Hindi & Urdu",
+      "USA Tour": "July-August 2026",
+      "Tour Stops": "Chicago, New York, Houston, Dallas, San Jose"
     }
   },
   section108: {
@@ -442,18 +504,6 @@ const projectData = {
       "Format": "Television Commercial"
     }
   },
-  lotus365: {
-    title: "Lotus365 Campaign",
-    category: "Digital Brand Commercial",
-    poster: "images/ad_lotus365.jpg",
-    logline: "Fast-paced commercial production delivering kinetic energy and slick editorial polish for digital audiences.",
-    synopsis: "A high-energy commercial film produced by Side Hero Entertainment featuring tight choreography, bold color grading, and crisp sound design tailored for high-retention digital campaigns.",
-    meta: {
-      "Client": "Lotus365",
-      "Production": "Side Hero Entertainment Pvt. Ltd.",
-      "Format": "Digital Ad Film"
-    }
-  },
   vodafone: {
     title: "Vodafone Telecom Campaign",
     category: "National TV Commercial",
@@ -481,12 +531,6 @@ const teamData = {
     role: "Producer",
     photo: "images/saba_modal.jpg",
     bio: "Saba started her career as an educator in Dehradun, bringing over 10 years of leadership and deep pedagogical insight from the education industry. Deeply empathetic to pressing social causes, she has been actively working for community development and rural welfare for years.\n\nTo institutionalize these social upliftment efforts, she co-founded Lihaaz Foundation. As a producer at Side Hero Entertainment, Saba is committed to backing meaningful, responsible cinema that honors human values, family dynamics, and real social realities."
-  },
-  shiv: {
-    name: "Shiv Sharan Chowdhury",
-    role: "Associate Producer",
-    photo: "images/shiv_modal.png",
-    bio: "Shiv brings approximately 25 years of seasoned expertise in the Indian media, broadcast television, and motion picture industries. Over two and a half decades, he has held vital roles across Star News, Star TV, INX Media, Sony Sports, and top-tier film production studios.\n\nAt Side Hero Entertainment, Shiv manages core line production, project execution, post-production workflows, channel distribution integration, and end-to-end studio operations."
   }
 };
 
@@ -647,7 +691,7 @@ function initContactForm() {
   }
 
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const originalText = submitBtn.innerHTML;
@@ -655,14 +699,33 @@ function initContactForm() {
       submitBtn.innerHTML = `<span class="red-dot"></span> Sending Message...`;
       if (successBanner) successBanner.hidden = true;
 
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
+      const payload = {
+        name: document.getElementById('form-name').value.trim(),
+        email: document.getElementById('form-email').value.trim(),
+        service: document.getElementById('form-service').selectedOptions[0]?.textContent || '',
+        message: textarea.value.trim()
+      };
+
+      try {
+        await fetch('https://script.google.com/macros/s/AKfycbxEPCuzEmfu-vQIHpzvWRIWoaS6qck8fQUC6IuE3uBW06sqj6xHgRE0VPuJXcj-oYfs6g/exec', {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+
         form.reset();
         if (charCount) charCount.textContent = '0 / 1000 symbols';
         if (successBanner) successBanner.hidden = false;
         showToast('Inquiry submitted to Side Hero Entertainment.');
-      }, 900);
+      } catch (error) {
+        showToast('Could not submit your inquiry. Please email us directly.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      }
     });
   }
 }
