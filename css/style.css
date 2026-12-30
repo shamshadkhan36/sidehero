@@ -2914,6 +2914,33 @@ a {
   border-color: rgba(50, 168, 255, 0.28);
 }
 
+.upcoming-title-tile[data-project-key] {
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.upcoming-title-tile.has-poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(180deg, rgba(7, 11, 21, 0.45) 0%, rgba(7, 11, 21, 0.88) 100%), var(--tile-poster);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.72;
+  transition: opacity var(--transition-smooth), transform var(--transition-smooth);
+  z-index: 0;
+}
+
+.upcoming-title-tile.has-poster:hover::before {
+  opacity: 0.92;
+  transform: scale(1.04);
+}
+
+.upcoming-title-tile .tile-project-name {
+  position: relative;
+  z-index: 2;
+}
+
 .tile-top-meta {
   display: flex;
   align-items: center;
