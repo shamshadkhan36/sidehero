@@ -320,6 +320,19 @@ const projectData = {
       "Status": "Upcoming Production"
     }
   },
+  farar: {
+    title: "THE GREAT ESCAPE FARAAR",
+    category: "Upcoming Feature Film",
+    poster: "images/faraar.jpg",
+    logline: "An upcoming Side Hero Entertainment feature film starring Nawazuddin Siddiqui.",
+    synopsis: "The Great Escape Faraar (Farar) is an upcoming Side Hero Entertainment production featuring Nawazuddin Siddiqui.",
+    meta: {
+      "Cast": "Nawazuddin Siddiqui",
+      "Presented By": "Side Hero Entertainment",
+      "IMDb": "tt38735977",
+      "Status": "Upcoming Production"
+    }
+  },
   golkabaddi: {
     title: "GOL KABADDI",
     category: "Upcoming Feature Film • Romantic Thriller",
