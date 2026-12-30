@@ -2919,14 +2919,18 @@ a {
   overflow: hidden;
 }
 
+.upcoming-title-tile.has-poster {
+  min-height: 180px;
+}
+
 .upcoming-title-tile.has-poster::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(180deg, rgba(7, 11, 21, 0.45) 0%, rgba(7, 11, 21, 0.88) 100%), var(--tile-poster);
+  background-image: linear-gradient(180deg, rgba(7, 11, 21, 0.25) 0%, rgba(7, 11, 21, 0.82) 100%), var(--tile-poster);
   background-size: cover;
   background-position: center;
-  opacity: 0.72;
+  opacity: 0.88;
   transition: opacity var(--transition-smooth), transform var(--transition-smooth);
   z-index: 0;
 }
