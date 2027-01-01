@@ -382,7 +382,7 @@ const projectData = {
     synopsis: "Section 108 presents an intense investigative narrative led by Nawazuddin Siddiqui and Regina Cassandra. When a high-profile case involving sudden disappearances and corporate insurance scams unravels, an unconventional investigator pieces together clues that defy legal statutes.",
     meta: {
       "Director": "Rasikh Khan",
-      "Producers": "Cinemawala & Side Hero Entertainment",
+      "Producers": "Side Hero Entertainment & Cinemawala",
       "Starring": "Nawazuddin Siddiqui, Regina Cassandra",
       "Genre": "Investigative Thriller",
       "Status": "Theatrical Release"
@@ -396,8 +396,8 @@ const projectData = {
     synopsis: "Penned and created by Faizuddin Siddiqui and directed by Utkarsh Kakaria, Arthi earned critical acclaim across national and international film festivals. The story captures raw human relationships with empathy, authentic pacing, and unflinching realism.",
     meta: {
       "Director": "Utkarsh Kakaria",
-      "Created By": "Faizuddin Siddiqui",
       "Producer": "Side Hero Entertainment Pvt. Ltd.",
+      "Created By": "Faizuddin Siddiqui",
       "Accolades": "Official Festival Selections & Critical Acclaim",
       "Genre": "Human Drama"
     }
@@ -410,8 +410,8 @@ const projectData = {
     synopsis: "Created by Faizuddin Siddiqui and directed by Shadab Khan, Adhura Khvaab explores the contrast between youthful romanticism and the bitter compromises of adult survival. Starring Sonia Sharma and Ali Merchant, it was showcased at prestigious film festivals in India and abroad.",
     meta: {
       "Director": "Shadab Khan",
-      "Created By": "Faizuddin Siddiqui",
       "Producer": "Side Hero Entertainment Pvt. Ltd.",
+      "Created By": "Faizuddin Siddiqui",
       "Starring": "Sonia Sharma & Ali Merchant",
       "Genre": "Drama / Romance"
     }
@@ -424,7 +424,7 @@ const projectData = {
     synopsis: "A collaboration between Bhanushali Studios, Side Hero Entertainment, and Bombay Fables. Starring Nawazuddin Siddiqui and Priya Bapat, COSTAO combines sharp cinematic storytelling with a powerful ensemble cast under the visionary direction of Sejal Shah and Bhavesh Mandalia.",
     meta: {
       "Directors": "Sejal Shah & Bhavesh Mandalia",
-      "Producers": "Bhanushali Studios, Side Hero Entertainment, Bombay Fables",
+      "Producers": "Side Hero Entertainment, Bhanushali Studios, Bombay Fables",
       "Starring": "Nawazuddin Siddiqui & Priya Bapat",
       "Platform": "ZEE5 Original Film"
     }
@@ -476,58 +476,6 @@ const projectData = {
     meta: {
       "Producer": "Side Hero Entertainment",
       "Genre": "Contemporary / Electronic Indie"
-    }
-  },
-  satbet: {
-    title: "SATBET.COM Commercial",
-    category: "Celebrity Digital Campaign",
-    poster: "images/ad_satbet.jpg",
-    logline: "High-impact digital commercial campaign starring Nawazuddin Siddiqui, engineered for nationwide brand recall.",
-    synopsis: "Produced and executed by Side Hero Entertainment, the SATBET.COM campaign pairs sharp comedic timing and cinematic lighting with Nawazuddin Siddiqui's unmistakable screen presence across broadcast and digital channels.",
-    meta: {
-      "Client": "Satbet.com",
-      "Talent": "Nawazuddin Siddiqui",
-      "Production": "Side Hero Entertainment Pvt. Ltd.",
-      "Format": "Digital & Broadcast Commercial"
-    }
-  },
-  hdfc1: {
-    title: "HDFC ERGO Campaign 01",
-    category: "BFSI Commercial Film",
-    poster: "images/ad_hdfc1.jpg",
-    logline: "Trust-driven television and digital storytelling crafted for one of India's leading general insurance brands.",
-    synopsis: "Executed for HDFC ERGO General Insurance, this commercial series translates everyday family security and financial peace of mind into warm, relatable visual narratives.",
-    meta: {
-      "Client": "HDFC ERGO General Insurance",
-      "Sector": "BFSI / Insurance",
-      "Production": "Side Hero Entertainment Pvt. Ltd.",
-      "Format": "TV & Digital Campaign"
-    }
-  },
-  hdfc2: {
-    title: "HDFC ERGO Campaign 02",
-    category: "BFSI Commercial Film",
-    poster: "images/ad_hdfc2.jpg",
-    logline: "Continuation of the multi-film brand awareness series highlighting seamless claims and customer protection.",
-    synopsis: "Second flagship film in the HDFC ERGO commercial campaign suite, featuring crisp production design, high-speed camera work, and concise narrative delivery.",
-    meta: {
-      "Client": "HDFC ERGO General Insurance",
-      "Sector": "BFSI / Insurance",
-      "Production": "Side Hero Entertainment Pvt. Ltd.",
-      "Format": "Television Commercial"
-    }
-  },
-  vodafone: {
-    title: "Vodafone Telecom Campaign",
-    category: "National TV Commercial",
-    poster: "images/ad_vodafone.jpg",
-    logline: "Prime-time national telecom commercial celebrating seamless connectivity across India.",
-    synopsis: "Produced with end-to-end line production and studio execution by Side Hero Entertainment, the Vodafone commercial brings human warmth and visual clarity to nationwide telecom storytelling.",
-    meta: {
-      "Client": "Vodafone Telecom",
-      "Sector": "Telecommunications",
-      "Production": "Side Hero Entertainment Pvt. Ltd.",
-      "Format": "Prime-Time TVC"
     }
   }
 };
